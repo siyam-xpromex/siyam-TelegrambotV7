@@ -37,6 +37,7 @@ This document records which major Messenger/FCA subsystems were replaced, retain
 ## Verification status
 
 - `npm run check` performs JavaScript syntax checks and a command/event module-load smoke test.
-- GitHub Actions has passed the check on earlier branch snapshots; later changes were syntax-checked separately.
+- All 98 JavaScript files in the current branch were syntax-checked; the three JSON files (package/config example/manifest) were parsed successfully.
+- GitHub Actions passed on an earlier branch snapshot; the newest additions have been syntax-checked but have not yet been live-loaded by that workflow.
 - A live Telegram API test still requires the user's own BotFather token, owner ID and a test group.
 - Per-command migration status is tracked in `MIGRATION-MANIFEST.json`.

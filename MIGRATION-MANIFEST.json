@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 67,
-    "sourceCommandsPorted": 64,
-    "commandsPending": 111,
+    "destinationTelegramCommandModules": 71,
+    "sourceCommandsPorted": 68,
+    "commandsPending": 107,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -55,8 +55,8 @@
     },
     {
       "source": "scripts/cmds/adboxonly.js",
-      "destination": "scripts/cmds/adboxonly.js",
-      "status": "pending-telegram-port"
+      "destination": "scripts/cmds/onlyadminbox.js",
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/addreply.js",
@@ -251,7 +251,7 @@
     {
       "source": "scripts/cmds/captain.js",
       "destination": "scripts/cmds/captain.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/caption.js",
@@ -751,7 +751,7 @@
     {
       "source": "scripts/cmds/pfp.js",
       "destination": "scripts/cmds/pfp.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/poster.js",
@@ -831,7 +831,7 @@
     {
       "source": "scripts/cmds/say.js",
       "destination": "scripts/cmds/say.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/sen.js",

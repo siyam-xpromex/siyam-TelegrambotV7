@@ -1,7 +1,7 @@
 module.exports = {
   config: {
     name: "groupinfo",
-    aliases: ["boxinfo"],
+    aliases: ["ginfo"],
     version: "1.0",
     author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     category: "box chat",

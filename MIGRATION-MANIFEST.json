@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 78,
-    "sourceCommandsPorted": 75,
-    "commandsPending": 100,
+    "destinationTelegramCommandModules": 79,
+    "sourceCommandsPorted": 76,
+    "commandsPending": 99,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -386,7 +386,7 @@
     {
       "source": "scripts/cmds/filteruser.js",
       "destination": "scripts/cmds/filteruser.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/fo.js",

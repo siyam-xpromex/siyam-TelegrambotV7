@@ -62,3 +62,12 @@ Worker hosting: `Procfile`-এ `npm start` worker command দেওয়া আছ
 - Telegram token, credentials বা ব্যক্তিগত session data commit করবেন না।
 - Bot-কে প্রয়োজনীয় chat/group permission-ই দিন।
 - Bulk unsolicited messaging, account compromise বা platform restriction bypass করার feature যোগ করবেন না।
+
+## Telegram event configuration
+
+- `eventLogChatId`: optional log destination chat ID; set it in `config.json` to enable event logs.
+- Welcome and membership handling uses Telegram group updates. Add the bot to the group; `chat_member` updates require the bot to be an administrator.
+- Set `settings.sendLeaveMessage` to `true` to enable leave notices. Customize `settings.leaveMessage` if needed.
+- `warnData` can contain per-chat warning records. A user with three or more warnings is banned when joining; the bot must have administrator permission.
+- Telegram does not allow bots to force-add a user who left a group. Therefore the old `autoinvite` event is kept as a passive Telegram-compatible module and does not re-add users.
+- The event logger does not contain any hard-coded bot token. Configure only the destination chat ID; use the main Telegram token from `telegramToken`.

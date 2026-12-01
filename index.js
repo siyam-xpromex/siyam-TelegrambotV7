@@ -108,7 +108,7 @@ bot.on("message", async message => {
     }
     const parsed = parseCommand(message.text || message.caption);
     if (!parsed) return;
-    const verdict = access.check(message, parsed.command.config, config);
+    const verdict = await access.check(message, parsed.command.config, config, bot);
     if (!verdict.ok) {
       await bot.sendMessage(message.chat.id, verdict.message);
       return;

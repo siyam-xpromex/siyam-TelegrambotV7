@@ -10,6 +10,7 @@ const loadEvents = require("./bot/loadEvents");
 const access = require("./bot/access");
 const { installCommonButtons } = require("./bot/inlineButtons");
 const { handleVideoCallback } = require("./bot/videoPager");
+const { handleAudioCallback } = require("./bot/audioPager");
 const { makeLegacyContext } = require("./bot/legacyContext");
 const { initializeGlobals } = require("./bot/runtimeGlobals");
 
@@ -199,6 +200,7 @@ bot.on("message_reaction", async update => {
 bot.on("callback_query", async query => {
   try {
     let handled = await handleVideoCallback(bot, query);
+    if (!handled) handled = await handleAudioCallback(bot, query);
     if (!handled && String(query.data || "").startsWith("help:")) {
       const help = [...new Set(commands.values())].find(item => item.config.name === "help");
       if (help?.onCallback) handled = await help.onCallback({ ...context, query });

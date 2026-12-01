@@ -63,8 +63,10 @@ const context = {
 };
 
 function parseCommand(text) {
-  const prefix = config.prefix || "/";
-  if (!text || !text.startsWith(prefix)) return null;
+  const configuredPrefix = config.prefix || "/";
+  if (!text) return null;
+  const prefix = text.startsWith(configuredPrefix) ? configuredPrefix : text.startsWith("/") ? "/" : null;
+  if (!prefix) return null;
   const parts = text.slice(prefix.length).trim().split(/\s+/);
   const first = (parts.shift() || "").split("@")[0].toLowerCase();
   if (!first) return null;

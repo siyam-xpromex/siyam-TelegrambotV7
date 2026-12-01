@@ -62,6 +62,15 @@ Docker: `docker build -t siyam-telegrambot .` তারপর container-এ `TEL
 
 Worker hosting: `Procfile`-এ `npm start` worker command দেওয়া আছে।
 
+
+### Telegram group permissions
+
+- BotFather থেকে bot তৈরি করে token নিন এবং `config.json`-এ বসান।
+- `botUsername` ও `ownerUsername`-এ @ ছাড়া username দিন; সাধারণ message/video-তে Contact Owner ও Add Bot to Group button যুক্ত হবে।
+- Welcome, leave, warn, ban, kick, group title/photo ও group lock-এর জন্য bot-কে প্রয়োজনীয় admin permissions দিন।
+- সাধারণ group message-এর `onChat` auto-reply ও message count চালাতে BotFather-এর `/setprivacy` থেকে privacy mode disable করুন, অথবা bot-কে admin করুন।
+- Owner account-কে bot-এ আগে `/start` পাঠাতে হবে, যাতে Telegram private message অনুমোদন করে।
+
 ## নিরাপত্তা
 
 - Telegram token, credentials বা ব্যক্তিগত session data commit করবেন না।

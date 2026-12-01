@@ -3,6 +3,7 @@
  * without deleting or editing earlier messages.
  */
 const axios = require("axios");
+const { commonKeyboard } = require("./inlineButtons");
 const pages = new Map();
 let sequence = 0;
 
@@ -62,9 +63,23 @@ async function handleVideoCallback(bot, query) {
     await bot.answerCallbackQuery(query.id, { text: "Wrong chat." });
     return true;
   }
-  state.index += 1;
   await bot.answerCallbackQuery(query.id, { text: "Loading next video…" });
-  await sendAt(bot, id);
+  const oldMessage = {
+    chat_id: query.message.chat.id,
+    message_id: query.message.message_id
+  };
+  const common = commonKeyboard(state.config) || { inline_keyboard: [] };
+  // Keep earlier video messages, but remove their one-time Next button.
+  await bot.editMessageReplyMarkup(common, oldMessage).catch(() => null);
+  state.index += 1;
+  try {
+    await sendAt(bot, id);
+  } catch (error) {
+    state.index -= 1;
+    const restoreRows = [[{ text: "▶️ Next Video", callback_data: `vidnext:${id}` }], ...(common.inline_keyboard || [])];
+    await bot.editMessageReplyMarkup({ inline_keyboard: restoreRows }, oldMessage).catch(() => null);
+    throw error;
+  }
   if (state.index + 1 >= state.list.length) pages.delete(id);
   return true;
 }

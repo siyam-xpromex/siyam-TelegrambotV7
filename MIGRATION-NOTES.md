@@ -37,7 +37,7 @@ This document records which major Messenger/FCA subsystems were replaced, retain
 ## Verification status
 
 - `npm run check` performs JavaScript syntax checks and a command/event module-load smoke test.
-- The current branch contains 112 JavaScript files, including 91 command modules and 8 event JavaScript files.
+- The current branch contains 113 JavaScript files, including 92 command modules and 8 event JavaScript files.
 - A repeatable GitHub Actions workflow is configured to run syntax checks and the module-load smoke test on pushes and pull requests. A green workflow run is required before calling the migration verified.
 - A live Telegram API test still requires the user's own BotFather token, owner ID and a test group.
 - The latest manifest records 87 source commands as ported, 88 commands still pending, and 21 entries intentionally not ported due to Facebook-only functionality or safety/platform constraints.

@@ -3,7 +3,6 @@ module.exports = {
     name: "boxinfo",
     aliases: ["🎁", "বক্সইনফো", "gc2"],
     version: "6.0.0",
-    author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 2,
     role: 0,
     shortDescription: "Get official text-only group info with real date & time",

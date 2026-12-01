@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 76,
-    "sourceCommandsPorted": 73,
-    "commandsPending": 102,
+    "destinationTelegramCommandModules": 77,
+    "sourceCommandsPorted": 74,
+    "commandsPending": 101,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -1021,7 +1021,7 @@
     {
       "source": "scripts/cmds/v.js",
       "destination": "scripts/cmds/v.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/vaggo.js",

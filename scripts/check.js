@@ -19,7 +19,7 @@ for (const file of files) {
   const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
   if (result.status !== 0) {
     failed++;
-    process.stderr.write(`\\n[SYNTAX ERROR] ${file}\\n${result.stderr || result.stdout}`);
+    process.stderr.write(`\n[SYNTAX ERROR] ${file}\n${result.stderr || result.stdout}`);
   }
 }
 console.log(`Checked ${files.length} JavaScript files; syntax errors: ${failed}`);

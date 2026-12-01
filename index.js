@@ -60,8 +60,21 @@ async function dispatchEvent(event, message = null) {
   }
 }
 
+async function dispatchChat(message) {
+  if (!message.from || message.from.is_bot) return;
+  for (const command of new Set(commands.values())) {
+    if (typeof command.onChat !== "function") continue;
+    try {
+      await command.onChat({ ...context, message, event: message });
+    } catch (error) {
+      console.error(`[CHAT:${command.config?.name || "unknown"}]`, error);
+    }
+  }
+}
+
 bot.on("message", async message => {
   try {
+    await dispatchChat(message);
     if (Array.isArray(message.new_chat_members)) {
       for (const user of message.new_chat_members) {
         await dispatchEvent({ type: "new_chat_members", chat: message.chat, user, addedBy: message.from?.first_name, message }, message);

@@ -17,7 +17,6 @@ module.exports = {
     name: "addreply",
     aliases: ["ar", "কথা", "reply", "add", "টিচ"],
     version: "2.8",
-    author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 3,
     role: 0,
     description: { bn: "নিজের মতো কাস্টম কথা ও অটো রিপ্লাই সেট করুন" },

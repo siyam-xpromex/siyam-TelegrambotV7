@@ -1,22 +1,64 @@
-# SIYAM Telegram Bot V7 — Port, Phase 1
+# SIYAM Telegram Bot V7
+
+এই repository হলো মূল Messenger bot project-এর Telegram port। মূল command/event ফাইলগুলোর নাম, folder structure, metadata ও message design ধরে রেখে Messenger-নির্ভর API-কে Telegram API-তে রূপান্তর করার জন্য runtime তৈরি করা হয়েছে।
 
 ## বাংলা সেটআপ
-1. GitHub থেকে repository ডাউনলোড করুন।
-2. Node.js 20+ ইনস্টল করুন।
-3. টার্মিনালে `npm install` চালান।
-4. `config.json` খুলুন।
-5. `telegramToken`-এর জায়গায় BotFather থেকে পাওয়া Telegram token বসান।
-6. `ownerId`-এর জায়গায় নিজের Telegram numeric user ID বসান। (ID জানতে ID bot ব্যবহার করতে পারেন; কোনো token অন্যের কাছে দেবেন না।)
-7. `contactUsername`-এ আপনার Telegram username লিখুন ( @ বাদ দিয়ে)।
-8. `npm start` চালান। Bot polling শুরু করবে।
 
-## Command file template
-`scripts/cmds/`-এর প্রতিটি command স্বতন্ত্র JavaScript module; file সম্পাদনাযোগ্য। Metadata-তে author attribution রাখা হয়েছে; plain source file-এ লেখককে প্রযুক্তিগতভাবে অপরিবর্তনীয় করা যায় না—এটি enforce করতে আলাদা signed/verified ব্যবস্থা প্রয়োজন।
+1. Node.js 20 বা তার পরের সংস্করণ ইনস্টল করুন।
+2. Repository clone/download করুন।
+3. Terminal-এ `npm install` চালান।
+4. `config.example.json` কপি করে `config.json` নামে রাখুন।
+5. `config.json` খুলে:
+   - `telegramToken`: এখানে Telegram token বসাও (BotFather থেকে পাওয়া token)।
+   - `ownerId`: এখানে নিজের Telegram numeric user ID বসাও।
+   - `adminIds`: অতিরিক্ত admin-দের numeric ID যোগ করো।
+   - `contactUsername`: নিজের Telegram username বসাও, @ ছাড়া।
+   - `prefix`: command prefix; default `/`।
+6. চালু করতে `npm start` দিন।
 
-## Access controls
-- `ownerId`: bot owner
-- `adminIds`: additional administrators
-- `whitelist.enabled`: whitelist mode toggle
-- `adminOnly.enabled`: admin-only toggle
+Token চাইলে environment variable হিসেবেও দিতে পারবেন: `TELEGRAM_BOT_TOKEN`। Environment variable থাকলে সেটিই config-এর token-এর ওপর অগ্রাধিকার পাবে। Token কখনো GitHub-এ প্রকাশ করবেন না।
 
-Phase 1 base is deliberately small; later phases port compatible commands/events individually.
+## Root files
+
+- `index.js`: Telegram polling runtime, command/event dispatch ও native bot command registration।
+- `config.json`: ব্যক্তিগত runtime configuration; token এখানে বসাতে হবে।
+- `config.example.json`: নিরাপদ configuration template।
+- `package.json`: Node.js dependency ও run scripts।
+- `Dockerfile`, `.dockerignore`: Docker deployment।
+- `Procfile`: worker-based hosting deployment।
+- `main.sh`: Linux shell থেকে start করার helper।
+- `Copyright.txt`: project credit ও attribution note।
+
+## Command ও event modules
+
+- `scripts/cmds/`: command modules।
+- `scripts/events/`: event modules।
+- `bot/loadCommands.js` এবং `bot/loadEvents.js`: module loader।
+- `bot/access.js`: owner/admin/whitelist/role access control।
+
+Command modules-এর মূল metadata—যেমন author, version, role, aliases, description ও guide—নিজ নিজ ফাইলে রাখা হবে। Telegram-এ সমতুল্য না থাকা Messenger-only feature-কে কাজ করছে বলে দেখানো হবে না; সেগুলোর জন্য আলাদা Telegram implementation দরকার।
+
+## চালানোর কমান্ড
+
+```bash
+npm install
+npm start
+```
+
+Syntax check (runtime entry ও core loader files):
+
+```bash
+npm run check
+```
+
+## Deployment
+
+Docker: `docker build -t siyam-telegrambot .` তারপর container-এ `TELEGRAM_BOT_TOKEN` environment variable দিন।
+
+Worker hosting: `Procfile`-এ `npm start` worker command দেওয়া আছে।
+
+## নিরাপত্তা
+
+- Telegram token, credentials বা ব্যক্তিগত session data commit করবেন না।
+- Bot-কে প্রয়োজনীয় chat/group permission-ই দিন।
+- Bulk unsolicited messaging, account compromise বা platform restriction bypass করার feature যোগ করবেন না।

@@ -1,0 +1,11 @@
+{
+  "telegramToken": "PUT_TELEGRAM_BOT_TOKEN_HERE",
+  "botName": "SIYAM Telegram Bot",
+  "prefix": "/",
+  "ownerId": "YOUR_TELEGRAM_USER_ID",
+  "adminIds": [],
+  "whitelist": { "enabled": false, "userIds": [] },
+  "adminOnly": { "enabled": false, "ignoreCommands": ["start", "help"] },
+  "contactUsername": "YOUR_USERNAME",
+  "settings": { "polling": true }
+}

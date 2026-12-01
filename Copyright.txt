@@ -1,0 +1,10 @@
+© Copyright & Credits
+
+Project Owner & Maintainer: SIYAM
+Original source project author credits and individual command/event author metadata are retained in their respective files.
+
+বাংলা:
+এই Telegram সংস্করণটি মূল SIYAM Messenger bot repository-এর কাঠামো ও লেখক-স্বীকৃতি বজায় রেখে Telegram API-উপযোগী করার জন্য তৈরি। প্রতিটি কমান্ড/ইভেন্টের নিজস্ব author metadata সংশ্লিষ্ট ফাইলেই থাকবে। তৃতীয় পক্ষের কোড ও লাইব্রেরি তাদের নিজস্ব লাইসেন্সের অধীন।
+
+English:
+This Telegram port is adapted from the SIYAM Messenger bot project. Original per-file author attribution is to be preserved. Third-party code and dependencies remain subject to their respective licenses.

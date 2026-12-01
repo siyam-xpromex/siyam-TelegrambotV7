@@ -75,6 +75,25 @@ ${lines}
   onCallback: async function ({ bot, query, commands, config }) {
     const data = String(query.data || "");
     if (!data.startsWith("help:cat:")) return false;
+    if (data.startsWith("help:cmd:")) {
+      const name = data.slice("help:cmd:".length).toLowerCase();
+      const cmd = [...new Set(commands.values())].find(item =>
+        String(item.config.name).toLowerCase() === name
+      );
+      if (!cmd) {
+        await bot.answerCallbackQuery(query.id, { text: "Command not found." });
+        return true;
+      }
+      const guide = typeof cmd.config.guide === "string"
+        ? cmd.config.guide.replace(/\\{pn\\}/g, "/" + cmd.config.name)
+        : (cmd.config.guide?.en || cmd.config.guide?.bn || cmd.config.name);
+      const description = cmd.config.longDescription || cmd.config.shortDescription ||
+        cmd.config.description?.en || cmd.config.description?.bn || "No description";
+      const text = `🧩 ${cmd.config.name.toUpperCase()}\\n━━━━━━━━━━━━━━━\\nAliases: ${cmd.config.aliases?.join(", ") || "None"}\\nCategory: ${cmd.config.category || "Others"}\\nVersion: ${cmd.config.version || "1.0"}\\nAuthor: ${cmd.config.author || "Unknown"}\\nUsage: ${guide}\\n\\n${description}`;
+      await bot.editMessageText(text, { chat_id: query.message.chat.id, message_id: query.message.message_id });
+      await bot.answerCallbackQuery(query.id);
+      return true;
+    }
     const category = data.slice("help:cat:".length);
     const list = [...new Set(commands.values())].filter(cmd =>
       String(cmd.config.category || "others").toLowerCase() === category

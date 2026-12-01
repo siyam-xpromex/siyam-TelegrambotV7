@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 55,
-    "sourceCommandsPorted": 52,
-    "commandsPending": 123,
+    "destinationTelegramCommandModules": 61,
+    "sourceCommandsPorted": 58,
+    "commandsPending": 117,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -161,7 +161,7 @@
     {
       "source": "scripts/cmds/autoreact.js",
       "destination": "scripts/cmds/autoreact.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/autosetname.js",
@@ -576,7 +576,7 @@
     {
       "source": "scripts/cmds/jan.js",
       "destination": "scripts/cmds/jan.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/join.js",
@@ -821,7 +821,7 @@
     {
       "source": "scripts/cmds/ruls.js",
       "destination": "scripts/cmds/ruls.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/sad.js",
@@ -991,7 +991,7 @@
     {
       "source": "scripts/cmds/up2.js",
       "destination": "scripts/cmds/up2.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/update.js",
@@ -1026,7 +1026,7 @@
     {
       "source": "scripts/cmds/vaggo.js",
       "destination": "scripts/cmds/vaggo.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/video.js",
@@ -1051,7 +1051,7 @@
     {
       "source": "scripts/cmds/wl.js",
       "destination": "scripts/cmds/wl.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/xnx.js",

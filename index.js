@@ -28,7 +28,7 @@ if (!token || /এখানে|PUT_|YOUR_/i.test(token)) {
 
 const bot = new TelegramBot(token, {
   polling: config.settings?.polling === false ? false : {
-    params: { allowed_updates: ["message", "my_chat_member", "chat_member", "callback_query"] }
+    params: { allowed_updates: ["message", "my_chat_member", "chat_member", "callback_query", "message_reaction"] }
   }
 });
 installCommonButtons(bot, config);
@@ -98,6 +98,24 @@ async function dispatchChat(message) {
 bot.on("message", async message => {
   try {
     await dispatchChat(message);
+    const repliedId = message.reply_to_message?.message_id;
+    const replyRecord = repliedId != null
+      ? (global.GoatBot.onReply.get(String(repliedId)) || global.GoatBot.onReply.get(repliedId))
+      : null;
+    if (replyRecord) {
+      const replyCommand = [...new Set(commands.values())].find(item => item.config.name === replyRecord.commandName);
+      if (replyCommand?.onReply) {
+        const legacyReply = makeLegacyContext(bot, config, message, { commands });
+        await replyCommand.onReply({
+          ...context, ...legacyReply,
+          message: legacyReply.message,
+          event: legacyReply.event,
+          Reply: replyRecord,
+          commandName: replyRecord.commandName,
+          rawMessage: message
+        });
+      }
+    }
     if (Array.isArray(message.new_chat_members)) {
       for (const user of message.new_chat_members) {
         await dispatchEvent({ type: "new_chat_members", chat: message.chat, user, addedBy: message.from?.first_name, message }, message);
@@ -125,6 +143,40 @@ bot.on("message", async message => {
     });
   } catch (error) {
     console.error("[MESSAGE_HANDLER]", error);
+  }
+});
+
+bot.on("message_reaction", async update => {
+  try {
+    const record = global.GoatBot.onReaction.get(String(update.message_id)) || global.GoatBot.onReaction.get(update.message_id);
+    if (!record) return;
+    const command = [...new Set(commands.values())].find(item => item.config.name === record.commandName);
+    if (!command?.onReaction || !update.user) return;
+    const synthetic = {
+      chat: update.chat,
+      from: update.user,
+      message_id: update.message_id,
+      text: ""
+    };
+    const legacyReaction = makeLegacyContext(bot, config, synthetic, { commands });
+    const isOwner = String(update.user.id) === String(config.ownerId || "");
+    const isAdmin = (config.adminIds || []).map(String).includes(String(update.user.id));
+    await command.onReaction({
+      ...context, ...legacyReaction,
+      message: legacyReaction.message,
+      event: {
+        type: "message_reaction",
+        threadID: String(update.chat.id),
+        messageID: String(update.message_id),
+        userID: String(update.user.id),
+        reaction: update.new_reaction
+      },
+      Reaction: record,
+      commandName: record.commandName,
+      role: isOwner ? 2 : isAdmin ? 1 : 0
+    });
+  } catch (error) {
+    console.error("[MESSAGE_REACTION]", error);
   }
 });
 

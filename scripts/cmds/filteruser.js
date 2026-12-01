@@ -21,9 +21,13 @@ module.exports = {
     const row = await threadsData.get(message.chat.id);
     const tracked = Array.isArray(row.members) ? row.members : [];
     if (!tracked.length) return bot.sendMessage(message.chat.id, "📭 No tracked members found yet.");
+    const me = await bot.getMe();
+    const botMember = await bot.getChatMember(message.chat.id, me.id).catch(() => null);
+    if (!["administrator","creator"].includes(botMember?.status)) {
+      return bot.sendMessage(message.chat.id, "❌ The bot must be a group administrator to remove members.");
+    }
     const admins = await bot.getChatAdministrators(message.chat.id).catch(() => []);
     const adminIds = new Set(admins.map(item => String(item.user.id)));
-    const me = await bot.getMe();
     let removed = 0, skipped = 0;
     for (const member of tracked) {
       const id = String(member.userID);

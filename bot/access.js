@@ -1,13 +1,20 @@
 /**
- * Access checks for commands.
- * Author: SIYAM HASAN (project attribution)
+ * Telegram-native command permissions.
+ * role 0: everyone; role 1: configured admin or current chat administrator;
+ * role 2: configured bot owner only.
  */
-module.exports.check = (msg, commandConfig, config) => {
+module.exports.check = async (msg, commandConfig, config, bot) => {
   const userId = String(msg.from?.id ?? "");
   const ownerId = String(config.ownerId ?? "");
   const admins = (config.adminIds || []).map(String);
   const isOwner = userId === ownerId && ownerId !== "";
-  const isAdmin = admins.includes(userId);
+  let isAdmin = admins.includes(userId);
+  if (!isAdmin && bot && msg.chat && ["group", "supergroup"].includes(msg.chat.type)) {
+    try {
+      const member = await bot.getChatMember(msg.chat.id, Number(userId));
+      isAdmin = ["administrator", "creator"].includes(member.status);
+    } catch {}
+  }
   if (commandConfig.role === 2 && !isOwner)
     return { ok: false, message: "⛔ শুধু Owner এই কমান্ড ব্যবহার পারবেন।" };
   if (isOwner || isAdmin) return { ok: true };
@@ -15,7 +22,7 @@ module.exports.check = (msg, commandConfig, config) => {
     return { ok: false, message: "⛔ এই বট ব্যবহারের অনুমতি আপনার নেই।" };
   if (config.adminOnly?.enabled && !(config.adminOnly.ignoreCommands || []).includes(commandConfig.name))
     return { ok: false, message: "🔒 বর্তমানে বট Admin-only মোডে আছে।" };
-  if (commandConfig.role === 1 && !isAdmin)
-    return { ok: false, message: "⛔ শুধু Admin এই কমান্ড ব্যবহার পারবেন।" };
+  if (commandConfig.role === 1)
+    return { ok: false, message: "⛔ এই কমান্ডের জন্য গ্রুপ Admin বা Bot Admin হতে হবে।" };
   return { ok: true };
 };

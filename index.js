@@ -100,9 +100,10 @@ async function dispatchChat(message) {
   if (!message.from || message.from.is_bot) return;
   const legacy = makeLegacyContext(bot, config, message, { commands });
   for (const command of new Set(commands.values())) {
-    if (typeof command.onChat !== "function") continue;
     try {
-      await command.onChat({ ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message });
+      const payload = { ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message };
+      if (typeof command.onChat === "function") await command.onChat(payload);
+      if (typeof command.handleEvent === "function") await command.handleEvent(payload);
     } catch (error) {
       console.error("[CHAT:" + (command.config?.name || "unknown") + "]", error);
     }

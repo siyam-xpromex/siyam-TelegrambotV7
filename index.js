@@ -1,6 +1,6 @@
 /**
  * SIYAM Telegram Bot V7 — Telegram runtime entry point.
- * Command/event modules remain ordinary editable JavaScript files.
+ * Commands and events remain editable JavaScript files.
  */
 const fs = require("fs");
 const path = require("path");
@@ -19,11 +19,10 @@ if (!fs.existsSync(configPath)) {
   console.error("config.json পাওয়া যায়নি। config.example.json কপি করে config.json তৈরি করুন।");
   process.exit(1);
 }
-
 const config = require(configPath);
 const token = process.env.TELEGRAM_BOT_TOKEN || config.telegramToken;
 if (!token || /এখানে|PUT_|YOUR_/i.test(token)) {
-  console.error("config.json-এর telegramToken-এ BotFather-এর Telegram token বসান অথবা TELEGRAM_BOT_TOKEN environment variable দিন।");
+  console.error("config.json-এর telegramToken-এ BotFather token বসান অথবা TELEGRAM_BOT_TOKEN environment variable দিন।");
   process.exit(1);
 }
 
@@ -34,14 +33,28 @@ const bot = new TelegramBot(token, {
 });
 installCommonButtons(bot, config);
 
+const stores = initializeGlobals(root, config);
 const commands = loadCommands(path.join(root, "scripts", "cmds"));
 const events = loadEvents(path.join(root, "scripts", "events"));
-const context = { bot, config, commands, events };
+global.GoatBot.commands = commands;
+global.GoatBot.events = events;
+
+const context = {
+  bot, config, commands, events,
+  usersData: stores.usersData,
+  threadsData: stores.threadsData,
+  getPrefix: () => config.prefix || "/",
+  getLang: (key, ...args) => {
+    let value = String(key);
+    for (let i = 0; i < args.length; i++) value = value.replace(new RegExp("%" + (i + 1), "g"), String(args[i]));
+    return value;
+  }
+};
 
 function parseCommand(text) {
   const prefix = config.prefix || "/";
   if (!text || !text.startsWith(prefix)) return null;
-  const parts = text.slice(prefix.length).trim().split(/\\s+/);
+  const parts = text.slice(prefix.length).trim().split(/\s+/);
   const first = (parts.shift() || "").split("@")[0].toLowerCase();
   if (!first) return null;
   const command = commands.get(first) ||
@@ -52,24 +65,32 @@ function parseCommand(text) {
 }
 
 async function dispatchEvent(event, message = null) {
-  for (const module of events) {
-    if (typeof module.onStart !== "function") continue;
+  const baseMessage = message || {
+    chat: event.chat,
+    from: event.from || event.user || { id: 0, is_bot: true },
+    message_id: event.message?.message_id || 0,
+    text: ""
+  };
+  const legacy = makeLegacyContext(bot, config, baseMessage, { commands });
+  for (const mod of events) {
+    if (typeof mod.onStart !== "function") continue;
     try {
-      await module.onStart({ ...context, ...legacy, message: legacy.message, event, rawMessage: message });
+      await mod.onStart({ ...context, ...legacy, event, message: legacy.message, rawMessage: message });
     } catch (error) {
-      console.error(`[EVENT:${module.config?.name || "unknown"}]`, error);
+      console.error("[EVENT:" + (mod.config?.name || "unknown") + "]", error);
     }
   }
 }
 
 async function dispatchChat(message) {
   if (!message.from || message.from.is_bot) return;
+  const legacy = makeLegacyContext(bot, config, message, { commands });
   for (const command of new Set(commands.values())) {
     if (typeof command.onChat !== "function") continue;
     try {
-      const legacy = makeLegacyContext(bot, config, message, { commands });\n      await command.onChat({ ...context, ...legacy, message: legacy.message, event: legacy.event, rawMessage: message });
+      await command.onChat({ ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message });
     } catch (error) {
-      console.error(`[CHAT:${command.config?.name || "unknown"}]`, error);
+      console.error("[CHAT:" + (command.config?.name || "unknown") + "]", error);
     }
   }
 }
@@ -85,16 +106,19 @@ bot.on("message", async message => {
     if (message.left_chat_member) {
       await dispatchEvent({ type: "left_chat_member", chat: message.chat, user: message.left_chat_member, message }, message);
     }
-    const parsed = parseCommand(message.text);
+    const parsed = parseCommand(message.text || message.caption);
     if (!parsed) return;
     const verdict = access.check(message, parsed.command.config, config);
     if (!verdict.ok) {
       await bot.sendMessage(message.chat.id, verdict.message);
       return;
     }
+    const legacy = makeLegacyContext(bot, config, message, { ...parsed, commands });
     await parsed.command.onStart({
-      ...context,
-      message,
+      ...context, ...legacy,
+      message: legacy.message,
+      event: legacy.event,
+      rawMessage: message,
       args: parsed.args,
       commandName: parsed.commandName,
       prefix: parsed.prefix
@@ -118,27 +142,18 @@ bot.on("callback_query", async query => {
   }
 });
 
-bot.on("my_chat_member", update => {
-  dispatchEvent({
-    type: "my_chat_member",
-    chat: update.chat,
-    from: update.from,
-    old_chat_member: update.old_chat_member,
-    new_chat_member: update.new_chat_member,
-    user: update.new_chat_member?.user
-  }).catch(error => console.error("[MY_CHAT_MEMBER]", error));
-});
-
-bot.on("chat_member", update => {
-  dispatchEvent({
-    type: "chat_member",
-    chat: update.chat,
-    from: update.from,
-    old_chat_member: update.old_chat_member,
-    new_chat_member: update.new_chat_member,
-    user: update.new_chat_member?.user
-  }).catch(error => console.error("[CHAT_MEMBER]", error));
-});
+for (const eventName of ["my_chat_member", "chat_member"]) {
+  bot.on(eventName, update => {
+    dispatchEvent({
+      type: eventName,
+      chat: update.chat,
+      from: update.from,
+      old_chat_member: update.old_chat_member,
+      new_chat_member: update.new_chat_member,
+      user: update.new_chat_member?.user
+    }).catch(error => console.error("[" + eventName.toUpperCase() + "]", error));
+  });
+}
 
 bot.on("polling_error", error => console.error("[TELEGRAM_POLLING]", error.message));
 bot.on("webhook_error", error => console.error("[TELEGRAM_WEBHOOK]", error.message));
@@ -147,25 +162,20 @@ const nativeCommands = [...new Set(commands.values())]
   .filter(item => item.config.name && /^[a-z0-9_]{1,32}$/i.test(item.config.name))
   .map(item => ({
     command: item.config.name.toLowerCase(),
-    description: String(item.config.shortDescription || item.config.description || item.config.name).slice(0, 256)
+    description: String(item.config.shortDescription || item.config.description?.en || item.config.description || item.config.name).slice(0, 256)
   }))
   .slice(0, 100);
-if (nativeCommands.length) {
-  bot.setMyCommands(nativeCommands).catch(error =>
-    console.error("[SET_COMMANDS]", error.message)
-  );
-}
+if (nativeCommands.length) bot.setMyCommands(nativeCommands).catch(error => console.error("[SET_COMMANDS]", error.message));
 
 bot.getMe().then(me => {
   bot.__identity = me;
-  console.log(`Telegram bot started as @${me.username} | commands: ${new Set(commands.values()).size} | events: ${events.length}`);
+  console.log("Telegram bot started as @" + me.username + " | commands: " + new Set(commands.values()).size + " | events: " + events.length);
 }).catch(error => console.error("[BOT_IDENTITY]", error.message));
 
 async function shutdown(signal) {
-  console.log(`\\n${signal} received; stopping Telegram polling...`);
-  try { await bot.stopPolling(); } catch (error) {
-    console.error("[SHUTDOWN]", error.message);
-  }
+  console.log("\\n" + signal + " received; stopping Telegram polling...");
+  try { await bot.stopPolling(); }
+  catch (error) { console.error("[SHUTDOWN]", error.message); }
   process.exit(0);
 }
 process.once("SIGINT", () => shutdown("SIGINT"));

@@ -23,6 +23,11 @@ module.exports = {
       save(config);
       return bot.sendMessage(message.chat.id, "🔓 Group title protection disabled.");
     }
+    const me = await bot.getMe();
+    const botMember = await bot.getChatMember(message.chat.id, me.id).catch(() => null);
+    if (!["administrator","creator"].includes(botMember?.status)) {
+      return bot.sendMessage(message.chat.id, "❌ Make the bot an administrator so it can restore unauthorized title changes.");
+    }
     const chat = await bot.getChat(message.chat.id);
     const existing = config.protectChats.find(item => String(item.chatId) === id);
     if (existing) existing.title = chat.title || "";

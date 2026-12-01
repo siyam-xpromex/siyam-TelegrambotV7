@@ -1,11 +1,9 @@
 const axios = require("axios");
-const LOCKED_AUTHOR = "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
 module.exports = {
   config: {
     name: "translate",
     aliases: ["trans", "tr", "অনুবাদ"],
     version: "3.0.0",
-    author: LOCKED_AUTHOR,
     countDown: 2,
     role: 0,
     shortDescription: "Translate text to Bengali or any language",

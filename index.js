@@ -104,7 +104,11 @@ bot.on("message", async message => {
 
 bot.on("callback_query", async query => {
   try {
-    const handled = await handleVideoCallback(bot, query);
+    let handled = await handleVideoCallback(bot, query);
+    if (!handled && String(query.data || "").startsWith("help:")) {
+      const help = [...new Set(commands.values())].find(item => item.config.name === "help");
+      if (help?.onCallback) handled = await help.onCallback({ ...context, query });
+    }
     if (!handled) await bot.answerCallbackQuery(query.id);
   } catch (error) {
     console.error("[CALLBACK_QUERY]", error);

@@ -1,6 +1,15 @@
 const fs = require("fs");
 const path = require("path");
 
+function getPath(target, dotted) {
+  const parts = String(dotted || "").split(".").filter(Boolean);
+  let node = target;
+  for (const part of parts) {
+    if (node == null) return undefined;
+    node = node[part];
+  }
+  return node;
+}
 function setPath(target, value, dotted) {
   const parts = String(dotted || "").split(".").filter(Boolean);
   let node = target;
@@ -15,16 +24,16 @@ function createStore(file, defaults = {}) {
   const persist = () => fs.writeFileSync(file, JSON.stringify(records, null, 2));
   const normalize = id => String(id);
   return {
-    async get(id) {
+    async get(id, field) {
       const key = normalize(id);
       if (!records[key]) records[key] = { ...defaults, id: key };
       const value = records[key];
-      Object.defineProperty(value, "set", { enumerable: false, configurable: true, value: async (targetId, update, field) => {
+      Object.defineProperty(value, "set", { enumerable: false, configurable: true, value: async (targetId, update, fieldName) => {
         const target = records[normalize(targetId)] ||= { ...defaults, id: normalize(targetId) };
-        setPath(target, update, field); persist(); return target;
+        setPath(target, update, fieldName); persist(); return target;
       }});
       persist();
-      return value;
+      return field ? getPath(value, field) : value;
     },
     async create(id, initial = {}) { records[normalize(id)] = { ...defaults, ...initial, id: normalize(id) }; persist(); return records[normalize(id)]; },
     async set(id, value, field) {

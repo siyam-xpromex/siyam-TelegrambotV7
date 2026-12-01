@@ -53,11 +53,10 @@ function makeLegacyContext(bot, config, message, parsed = {}) {
     threadID: event.threadID,
     messageID: event.messageID,
     senderID: event.senderID,
-    reply: async payload => {
-      if (payload && typeof payload === "object") return sendLegacy(payload, chatId, null, message.message_id);
-      return bot.sendMessage(chatId, String(payload), { reply_to_message_id: message.message_id });
-    },
-    send: async payload => sendLegacy(payload, chatId)
+    reply: async (payload, callback) => sendLegacy(payload, chatId, callback, message.message_id),
+    send: async (payload, callback) => sendLegacy(payload, chatId, callback),
+    unsend: async id => bot.deleteMessage(chatId, Number(id)),
+    err: async error => bot.sendMessage(chatId, "❌ " + String(error?.message || error))
   };
 
   async function sendLegacy(payload, target = chatId, callback, replyTo) {
@@ -116,7 +115,10 @@ function makeLegacyContext(bot, config, message, parsed = {}) {
     },
     unsendMessage: async id => bot.deleteMessage(chatId, Number(id)),
     setMessageReaction: async (emoji, id) => bot.setMessageReaction(chatId, Number(id), [{ type: "emoji", emoji: String(emoji) }]),
-    removeUserFromGroup: async (userId, groupId) => bot.banChatMember(groupId, userId),
+    removeUserFromGroup: async (userId, groupId) => {
+      await bot.banChatMember(groupId, userId);
+      return bot.unbanChatMember(groupId, userId, { only_if_banned: true });
+    },
     addUserToGroup: async (userId, groupId) => {
       throw new Error("Telegram bots cannot force-add users to groups. Share an invite link instead.");
     },

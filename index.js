@@ -8,6 +8,8 @@ const TelegramBot = require("node-telegram-bot-api");
 const loadCommands = require("./bot/loadCommands");
 const loadEvents = require("./bot/loadEvents");
 const access = require("./bot/access");
+const { installCommonButtons } = require("./bot/inlineButtons");
+const { handleVideoCallback } = require("./bot/videoPager");
 
 const root = __dirname;
 const configPath = path.join(root, "config.json");
@@ -25,9 +27,11 @@ if (!token || /এখানে|PUT_|YOUR_/i.test(token)) {
 
 const bot = new TelegramBot(token, {
   polling: config.settings?.polling === false ? false : {
-    params: { allowed_updates: ["message", "my_chat_member", "chat_member"] }
+    params: { allowed_updates: ["message", "my_chat_member", "chat_member", "callback_query"] }
   }
 });
+installCommonButtons(bot, config);
+
 const commands = loadCommands(path.join(root, "scripts", "cmds"));
 const events = loadEvents(path.join(root, "scripts", "events"));
 const context = { bot, config, commands, events };
@@ -82,6 +86,16 @@ bot.on("message", async message => {
     });
   } catch (error) {
     console.error("[MESSAGE_HANDLER]", error);
+  }
+});
+
+bot.on("callback_query", async query => {
+  try {
+    const handled = await handleVideoCallback(bot, query);
+    if (!handled) await bot.answerCallbackQuery(query.id);
+  } catch (error) {
+    console.error("[CALLBACK_QUERY]", error);
+    try { await bot.answerCallbackQuery(query.id, { text: "Action failed." }); } catch {}
   }
 });
 

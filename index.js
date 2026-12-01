@@ -10,6 +10,7 @@ const loadEvents = require("./bot/loadEvents");
 const access = require("./bot/access");
 const { installCommonButtons } = require("./bot/inlineButtons");
 const { handleVideoCallback } = require("./bot/videoPager");
+const { makeLegacyContext } = require("./bot/legacyContext");
 
 const root = __dirname;
 const configPath = path.join(root, "config.json");
@@ -53,7 +54,7 @@ async function dispatchEvent(event, message = null) {
   for (const module of events) {
     if (typeof module.onStart !== "function") continue;
     try {
-      await module.onStart({ ...context, message, event });
+      await module.onStart({ ...context, ...legacy, message: legacy.message, event, rawMessage: message });
     } catch (error) {
       console.error(`[EVENT:${module.config?.name || "unknown"}]`, error);
     }
@@ -65,7 +66,7 @@ async function dispatchChat(message) {
   for (const command of new Set(commands.values())) {
     if (typeof command.onChat !== "function") continue;
     try {
-      await command.onChat({ ...context, message, event: message });
+      const legacy = makeLegacyContext(bot, config, message, { commands });\n      await command.onChat({ ...context, ...legacy, message: legacy.message, event: legacy.event, rawMessage: message });
     } catch (error) {
       console.error(`[CHAT:${command.config?.name || "unknown"}]`, error);
     }
@@ -154,7 +155,10 @@ if (nativeCommands.length) {
   );
 }
 
-console.log(`Telegram bot started | commands: ${new Set(commands.values()).size} | events: ${events.length}`);
+bot.getMe().then(me => {
+  bot.__identity = me;
+  console.log(`Telegram bot started as @${me.username} | commands: ${new Set(commands.values()).size} | events: ${events.length}`);
+}).catch(error => console.error("[BOT_IDENTITY]", error.message));
 
 async function shutdown(signal) {
   console.log(`\\n${signal} received; stopping Telegram polling...`);

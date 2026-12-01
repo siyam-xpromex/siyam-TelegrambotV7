@@ -132,6 +132,7 @@ async function dispatchChat(message) {
       const payload = { ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message };
       if (typeof command.onChat === "function") await command.onChat(payload);
       if (typeof command.handleEvent === "function") await command.handleEvent(payload);
+      if (typeof command.onEvent === "function") await command.onEvent(payload);
     } catch (error) {
       console.error("[CHAT:" + (command.config?.name || "unknown") + "]", error);
     }

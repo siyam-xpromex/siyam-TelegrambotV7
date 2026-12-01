@@ -1,0 +1,14 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+.env
+.env.*
+!.env.example
+config.json
+config.local.json
+logs/
+*.log
+.DS_Store
+Thumbs.db
+database/*.json
+scripts/cmds/cache/

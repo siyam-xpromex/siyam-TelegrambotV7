@@ -2,6 +2,7 @@
  * Sends videos as separate messages. Each Next click sends the next video
  * without deleting or editing earlier messages.
  */
+const axios = require("axios");
 const pages = new Map();
 let sequence = 0;
 
@@ -30,7 +31,18 @@ async function sendAt(bot, id) {
     reply_markup: rows.length ? { inline_keyboard: rows } : undefined,
     supports_streaming: true
   };
-  return bot.sendVideo(state.chatId, item.video, options);
+  try {
+    return await bot.sendVideo(state.chatId, item.video, options);
+  } catch (directError) {
+    // Some file hosts reject Telegram's remote fetch; stream the media through the bot as a fallback.
+    const response = await axios.get(item.video, {
+      responseType: "stream",
+      timeout: 30000,
+      maxRedirects: 5,
+      headers: { "User-Agent": "Mozilla/5.0" }
+    });
+    return bot.sendVideo(state.chatId, response.data, options);
+  }
 }
 
 async function handleVideoCallback(bot, query) {

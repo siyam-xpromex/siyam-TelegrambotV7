@@ -1,0 +1,9 @@
+{
+  "name": "siyam-telegrambot-v7",
+  "version": "1.0.0",
+  "description": "Modular Telegram port of Siyam Messenger bot design",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "node-telegram-bot-api": "^0.66.0" }
+}

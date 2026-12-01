@@ -25,5 +25,11 @@
     "sendLeaveMessage": false,
     "leaveMessage": "{userName} {type} the group",
     "welcomeMessage": ""
-  }
+  },
+  "adminOnlyChats": [],
+  "autoReactChats": [],
+  "protectChats": [],
+  "rankupMessages": {},
+  "groupRules": {},
+  "customAliases": {}
 }

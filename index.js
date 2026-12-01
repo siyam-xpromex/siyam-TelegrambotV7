@@ -11,6 +11,7 @@ const access = require("./bot/access");
 const { installCommonButtons } = require("./bot/inlineButtons");
 const { handleVideoCallback } = require("./bot/videoPager");
 const { makeLegacyContext } = require("./bot/legacyContext");
+const { initializeGlobals } = require("./bot/runtimeGlobals");
 
 const root = __dirname;
 const configPath = path.join(root, "config.json");

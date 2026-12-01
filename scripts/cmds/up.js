@@ -4,7 +4,6 @@ module.exports = {
     name: "up",
     aliases: ["upall", "uptime", "u2"],
     version: "12.0",
-    author: "SIYAM",
     countDown: 5,
     role: 0,
     category: "system",

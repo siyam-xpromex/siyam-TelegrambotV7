@@ -5,15 +5,18 @@
   "destinationBranch": "telegram-port-v1",
   "updatedAt": "2026-12-01",
   "summary": {
-    "sourceCommandFiles": 211,
-    "destinationTelegramCommandModules": 45,
-    "sourceCommandsPresent": 43,
-    "commandsPending": 146,
+    "sourceCommandEntries": 211,
+    "sourceJavaScriptCommands": 197,
+    "destinationTelegramCommandModules": 52,
+    "sourceCommandsPorted": 49,
+    "commandsPending": 126,
     "commandsNotPortedForPlatformOrSafety": 21,
+    "examplesNotLoaded": 1,
+    "assetsNotCopied": 14,
     "sourceEventEntries": 11,
-    "eventEntriesPresent": 7
+    "telegramEventModules": 7
   },
-  "important": "A file marked telegram-port-present has a Telegram implementation; this does not mean all 197 source commands have been ported. Messenger-only capabilities are not falsely emulated.",
+  "important": "This manifest distinguishes source files from Telegram ports. Only files marked telegram-port-present have a Telegram-native implementation; pending commands have not been migrated. Messenger-only features are not claimed to work.",
   "commandFiles": [
     {
       "source": "scripts/cmds/4k.js",
@@ -127,33 +130,33 @@
     },
     {
       "source": "scripts/cmds/assets/font/BeVietnamPro-Bold.ttf",
-      "destination": "scripts/cmds/BeVietnamPro-Bold.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/assets/font/BeVietnamPro-Regular.ttf",
-      "destination": "scripts/cmds/BeVietnamPro-Regular.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/assets/font/BeVietnamPro-SemiBold.ttf",
-      "destination": "scripts/cmds/BeVietnamPro-SemiBold.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/assets/font/Kanit-SemiBoldItalic.ttf",
-      "destination": "scripts/cmds/Kanit-SemiBoldItalic.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/assets/hubble/nasa.json",
-      "destination": "scripts/cmds/nasa.json",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/assets/image/bgWeather.jpg",
-      "destination": "scripts/cmds/bgWeather.jpg",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/autoreact.js",
@@ -227,13 +230,13 @@
     },
     {
       "source": "scripts/cmds/cache/autoseen.txt",
-      "destination": "scripts/cmds/autoseen.txt",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/cache/canvas/AKASH.txt",
-      "destination": "scripts/cmds/AKASH.txt",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/call.js",
@@ -298,12 +301,12 @@
     {
       "source": "scripts/cmds/clear.js",
       "destination": "scripts/cmds/clear.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/cmd.js",
       "destination": "scripts/cmds/cmd.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/cnprefix.js",
@@ -333,7 +336,7 @@
     {
       "source": "scripts/cmds/del.js",
       "destination": "scripts/cmds/del.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/download.js",
@@ -392,28 +395,28 @@
     },
     {
       "source": "scripts/cmds/fonts/CourierPrime-Bold.ttf",
-      "destination": "scripts/cmds/CourierPrime-Bold.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/fonts/CourierPrime-Regular.ttf",
-      "destination": "scripts/cmds/CourierPrime-Regular.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/fonts/NotoColorEmoji.ttf",
-      "destination": "scripts/cmds/NotoColorEmoji.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/fonts/kalpurush ANSI.ttf",
-      "destination": "scripts/cmds/kalpurush ANSI.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/fonts/kalpurush.ttf",
-      "destination": "scripts/cmds/kalpurush.ttf",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/fork.js",
@@ -568,7 +571,7 @@
     {
       "source": "scripts/cmds/islamic.js",
       "destination": "scripts/cmds/islamic.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/jan.js",
@@ -863,7 +866,7 @@
     {
       "source": "scripts/cmds/setname.js",
       "destination": "scripts/cmds/setname.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/setrankup.js",
@@ -913,7 +916,7 @@
     {
       "source": "scripts/cmds/sorthelp.js",
       "destination": "scripts/cmds/sorthelp.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/spamkick.js",
@@ -957,8 +960,8 @@
     },
     {
       "source": "scripts/cmds/tmp/.gitkeep",
-      "destination": "scripts/cmds/.gitkeep",
-      "status": "pending-telegram-port"
+      "destination": null,
+      "status": "asset-not-required-by-current-telegram-text-runtime"
     },
     {
       "source": "scripts/cmds/translate.js",
@@ -1074,7 +1077,7 @@
   "eventFiles": [
     {
       "source": "scripts/events/assets/.gitkeep",
-      "destination": "scripts/events/.gitkeep",
+      "destination": "scripts/events/assets/.gitkeep",
       "status": "empty-folder-marker"
     },
     {
@@ -1099,7 +1102,7 @@
     },
     {
       "source": "scripts/events/data/.gitkeep",
-      "destination": "scripts/events/.gitkeep",
+      "destination": "scripts/events/data/.gitkeep",
       "status": "empty-folder-marker"
     },
     {
@@ -1119,7 +1122,7 @@
     },
     {
       "source": "scripts/events/tmp/.gitkeep",
-      "destination": "scripts/events/.gitkeep",
+      "destination": "scripts/events/tmp/.gitkeep",
       "status": "empty-folder-marker"
     },
     {

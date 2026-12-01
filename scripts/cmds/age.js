@@ -3,7 +3,6 @@ module.exports = {
     name: "age",
     aliases: ["myage", "বয়স"],
     version: "11.0",
-    author: "সিয়াম",
     role: 0,
     category: "utility",
     guide: "age <YYYY | DD/MM/YYYY | D Month YYYY>",

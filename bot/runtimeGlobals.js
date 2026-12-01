@@ -3,7 +3,10 @@ const { createStore } = require("./jsonStore");
 
 function initializeGlobals(root, config) {
   global.config = config;
-  global.GoatBot = global.GoatBot || { onEvent: [], commands: new Map(), events: [] };
+  global.GoatBot = global.GoatBot || { onEvent: [], commands: new Map(), events: [], onReaction: new Map(), onReply: new Map() };
+  global.GoatBot.config = config;
+  global.GoatBot.onReaction ||= new Map();
+  global.GoatBot.onReply ||= new Map();
   const usersData = createStore(path.join(root, "database", "users.json"), { data: {}, name: "Unknown" });
   const threadsData = createStore(path.join(root, "database", "threads.json"), { data: {}, settings: {}, members: [], adminIDs: [], threadName: "" });
   const getTime = (format = "HH:mm:ss") => {

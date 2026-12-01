@@ -1,11 +1,19 @@
 {
-  "telegramToken": "PUT_TELEGRAM_BOT_TOKEN_HERE",
+  "telegramToken": "এখানে Telegram token বসাও",
   "botName": "SIYAM Telegram Bot",
   "prefix": "/",
-  "ownerId": "YOUR_TELEGRAM_USER_ID",
+  "ownerId": "এখানে নিজের Telegram numeric user ID বসাও",
   "adminIds": [],
-  "whitelist": { "enabled": false, "userIds": [] },
-  "adminOnly": { "enabled": false, "ignoreCommands": ["start", "help"] },
-  "contactUsername": "YOUR_USERNAME",
-  "settings": { "polling": true }
+  "whitelist": {
+    "enabled": false,
+    "userIds": []
+  },
+  "adminOnly": {
+    "enabled": false,
+    "ignoreCommands": ["start", "help"]
+  },
+  "contactUsername": "এখানে Telegram username বসাও",
+  "settings": {
+    "polling": true
+  }
 }

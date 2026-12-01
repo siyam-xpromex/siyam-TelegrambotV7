@@ -7,16 +7,16 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 52,
-    "sourceCommandsPorted": 49,
-    "commandsPending": 126,
+    "destinationTelegramCommandModules": 54,
+    "sourceCommandsPorted": 51,
+    "commandsPending": 124,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
     "sourceEventEntries": 11,
     "telegramEventModules": 7
   },
-  "important": "This manifest distinguishes source files from Telegram ports. Only files marked telegram-port-present have a Telegram-native implementation; pending commands have not been migrated. Messenger-only features are not claimed to work.",
+  "important": "A telegram-port-present entry has a Telegram-native implementation. Pending commands have not been migrated. Messenger-only features are not claimed to work.",
   "commandFiles": [
     {
       "source": "scripts/cmds/4k.js",
@@ -131,32 +131,32 @@
     {
       "source": "scripts/cmds/assets/font/BeVietnamPro-Bold.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/assets/font/BeVietnamPro-Regular.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/assets/font/BeVietnamPro-SemiBold.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/assets/font/Kanit-SemiBoldItalic.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/assets/hubble/nasa.json",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/assets/image/bgWeather.jpg",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/autoreact.js",
@@ -231,12 +231,12 @@
     {
       "source": "scripts/cmds/cache/autoseen.txt",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/cache/canvas/AKASH.txt",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/call.js",
@@ -316,7 +316,7 @@
     {
       "source": "scripts/cmds/config.js",
       "destination": "scripts/cmds/config.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/count.js",
@@ -396,27 +396,27 @@
     {
       "source": "scripts/cmds/fonts/CourierPrime-Bold.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/fonts/CourierPrime-Regular.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/fonts/NotoColorEmoji.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/fonts/kalpurush ANSI.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/fonts/kalpurush.ttf",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/fork.js",
@@ -496,7 +496,7 @@
     {
       "source": "scripts/cmds/groupinfo.js",
       "destination": "scripts/cmds/groupinfo.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/grouplock.js",
@@ -961,7 +961,7 @@
     {
       "source": "scripts/cmds/tmp/.gitkeep",
       "destination": null,
-      "status": "asset-not-required-by-current-telegram-text-runtime"
+      "status": "asset-not-copied-telegram-runtime-does-not-use-it"
     },
     {
       "source": "scripts/cmds/translate.js",

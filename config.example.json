@@ -14,12 +14,16 @@
   },
   "adminOnly": {
     "enabled": false,
-    "ignoreCommands": ["start", "help"]
+    "ignoreCommands": [
+      "start",
+      "help"
+    ]
   },
   "contactUsername": "এখানে Telegram username বসাও",
   "settings": {
     "polling": true,
     "sendLeaveMessage": false,
-    "leaveMessage": "{userName} {type} the group"
+    "leaveMessage": "{userName} {type} the group",
+    "welcomeMessage": ""
   }
 }

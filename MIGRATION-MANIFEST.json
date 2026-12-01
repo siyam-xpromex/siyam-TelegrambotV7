@@ -1130,5 +1130,77 @@
       "destination": "scripts/events/welcome.js",
       "status": "telegram-event-present"
     }
+  ],
+  "rootComponents": [
+    {
+      "source": "index.js",
+      "destination": "index.js",
+      "status": "telegram-runtime-replaced"
+    },
+    {
+      "source": "package.json",
+      "destination": "package.json",
+      "status": "telegram-dependencies-replaced"
+    },
+    {
+      "source": "config.json",
+      "destination": "config.example.json",
+      "status": "local-config-template-only-no-token-committed"
+    },
+    {
+      "source": "bot/login/*",
+      "destination": null,
+      "status": "not-copied-telegram-token-replaces-facebook-session-login"
+    },
+    {
+      "source": "fb-chat-api/*",
+      "destination": null,
+      "status": "not-copied-telegram-bot-api-replaces-fca"
+    },
+    {
+      "source": "dashboard/*",
+      "destination": null,
+      "status": "not-migrated-messenger-session-dashboard"
+    },
+    {
+      "source": "database/*",
+      "destination": "bot/jsonStore.js",
+      "status": "replaced-with-lightweight-json-store-no-automatic-sqlite-or-mongodb-import"
+    },
+    {
+      "source": "utils.js and func/*",
+      "destination": "bot/runtimeGlobals.js",
+      "status": "telegram-compatible-utilities-reimplemented"
+    },
+    {
+      "source": "logger/*",
+      "destination": "scripts/events/botLogger.js",
+      "status": "telegram-console-and-membership-logging"
+    },
+    {
+      "source": "languages/*",
+      "destination": null,
+      "status": "not-copied-old-language-loader-not-used"
+    },
+    {
+      "source": "restoreBackup.js and updater.js",
+      "destination": null,
+      "status": "not-copied-remote-code-execution-and-fca-specific-workflow"
+    },
+    {
+      "source": "README.md and DOCS.md",
+      "destination": "README.md and DOCS.md",
+      "status": "telegram-documentation-written"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "status": "preserved"
+    },
+    {
+      "source": "STEP_INSTALL.md",
+      "destination": null,
+      "status": "not-copied-legacy-license-install-notes-not-used"
+    }
   ]
 }

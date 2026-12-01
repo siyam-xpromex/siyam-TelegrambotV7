@@ -95,6 +95,32 @@ async function dispatchEvent(event, message = null) {
       console.error("[EVENT:" + (mod.config?.name || "unknown") + "]", error);
     }
   }
+
+  const commandEvent = {
+    ...legacy.event,
+    ...event,
+    type: event.type || legacy.event.type,
+    threadID: String(event.chat?.id ?? legacy.event.threadID),
+    senderID: String(event.user?.id ?? event.from?.id ?? legacy.event.senderID ?? ""),
+    messageID: String(event.message?.message_id ?? legacy.event.messageID ?? ""),
+    body: event.message?.text ?? event.message?.caption ?? legacy.event.body ?? "",
+    mentions: legacy.event.mentions || {},
+    messageReply: legacy.event.messageReply || null
+  };
+  for (const command of new Set(commands.values())) {
+    if (typeof command.onEvent !== "function") continue;
+    try {
+      await command.onEvent({
+        ...context,
+        ...legacy,
+        event: commandEvent,
+        message: legacy.message,
+        rawMessage: message
+      });
+    } catch (error) {
+      console.error("[COMMAND_EVENT:" + (command.config?.name || "unknown") + "]", error);
+    }
+  }
 }
 
 async function dispatchChat(message) {

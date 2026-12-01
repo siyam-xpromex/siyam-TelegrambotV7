@@ -42,7 +42,7 @@ Deployment-এ `config.json` ছাড়াও environment variable ব্যব�
 - `MIGRATION-MANIFEST.json`: source command/event অনুযায়ী port status।
 - `MIGRATION-NOTES.md`: কোন Messenger subsystem কীভাবে Telegram-এ বদলানো হয়েছে এবং কোন API সীমাবদ্ধতা আছে।
 
-Command modules-এর metadata ও folder structure রাখা হয়েছে। বর্তমান branch snapshot-এ source-এর ১৯৭টি JavaScript command-এর মধ্যে ৬৪টি Telegram-এ port হয়েছে; ১১১টি pending, ২১টি platform limitation/safety কারণে বাদ, এবং ১টি example হিসেবে load হয় না। কোন ফাইলের অবস্থা কী, তা `MIGRATION-MANIFEST.json`-এ দেখানো আছে। এই হিসাব পরিবর্তিত হতে পারে। Messenger-only feature-কে কাজ করছে বলে দেখানো হয়নি।
+Command modules-এর metadata ও folder structure রাখা হয়েছে। বর্তমান branch snapshot-এ source-এর ১৯৭টি JavaScript command-এর মধ্যে ৬৮টি Telegram-এ port হয়েছে; ১০৭টি pending, ২১টি platform limitation/safety কারণে বাদ, এবং ১টি example হিসেবে load হয় না। কোন ফাইলের অবস্থা কী, তা `MIGRATION-MANIFEST.json`-এ দেখানো আছে। এই হিসাব পরিবর্তিত হতে পারে। Messenger-only feature-কে কাজ করছে বলে দেখানো হয়নি।
 
 ## চালানোর কমান্ড
 

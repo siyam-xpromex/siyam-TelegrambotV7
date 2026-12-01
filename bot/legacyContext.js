@@ -53,7 +53,11 @@ function makeLegacyContext(bot, config, message, parsed = {}) {
     threadID: event.threadID,
     messageID: event.messageID,
     senderID: event.senderID,
-    reply: async text => bot.sendMessage(chatId, String(text), { reply_to_message_id: message.message_id })
+    reply: async payload => {
+      if (payload && typeof payload === "object") return sendLegacy(payload, chatId, null, message.message_id);
+      return bot.sendMessage(chatId, String(payload), { reply_to_message_id: message.message_id });
+    },
+    send: async payload => sendLegacy(payload, chatId)
   };
 
   async function sendLegacy(payload, target = chatId, callback, replyTo) {
@@ -82,7 +86,7 @@ function makeLegacyContext(bot, config, message, parsed = {}) {
   const api = {
     sendMessage: sendLegacy,
     sendTypingIndicator: async () => true,
-    getCurrentUserID: async () => String((await bot.getMe()).id),
+    getCurrentUserID: () => String(bot.__identity?.id || ""),
     getUserInfo: async ids => {
       const list = Array.isArray(ids) ? ids : [ids];
       const out = {};

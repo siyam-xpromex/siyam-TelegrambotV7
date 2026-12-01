@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 54,
-    "sourceCommandsPorted": 51,
-    "commandsPending": 124,
+    "destinationTelegramCommandModules": 55,
+    "sourceCommandsPorted": 52,
+    "commandsPending": 123,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -51,7 +51,7 @@
     {
       "source": "scripts/cmds/ad.js",
       "destination": "scripts/cmds/ad.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/adboxonly.js",

@@ -15,11 +15,16 @@ const { initializeGlobals } = require("./bot/runtimeGlobals");
 
 const root = __dirname;
 const configPath = path.join(root, "config.json");
-if (!fs.existsSync(configPath)) {
-  console.error("config.json পাওয়া যায়নি। config.example.json কপি করে config.json তৈরি করুন।");
+const exampleConfigPath = path.join(root, "config.example.json");
+let config;
+try {
+  config = fs.existsSync(configPath)
+    ? JSON.parse(fs.readFileSync(configPath, "utf8"))
+    : JSON.parse(fs.readFileSync(exampleConfigPath, "utf8"));
+} catch (error) {
+  console.error("Configuration could not be loaded. Copy config.example.json to config.json.", error.message);
   process.exit(1);
 }
-const config = require(configPath);
 const token = process.env.TELEGRAM_BOT_TOKEN || config.telegramToken;
 if (!token || /এখানে|PUT_|YOUR_/i.test(token)) {
   console.error("config.json-এর telegramToken-এ BotFather token বসান অথবা TELEGRAM_BOT_TOKEN environment variable দিন।");

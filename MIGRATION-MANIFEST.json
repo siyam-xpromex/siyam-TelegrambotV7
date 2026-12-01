@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 91,
-    "sourceCommandsPorted": 88,
-    "commandsPending": 87,
+    "destinationTelegramCommandModules": 92,
+    "sourceCommandsPorted": 89,
+    "commandsPending": 86,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -216,7 +216,7 @@
     {
       "source": "scripts/cmds/botnick.js",
       "destination": "scripts/cmds/botnick.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/boxinfo.js",

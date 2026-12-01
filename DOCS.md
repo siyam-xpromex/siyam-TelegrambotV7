@@ -18,7 +18,7 @@ Copy `config.example.json` to `config.json`.
 - `ownerUsername`: owner username without @; used for Contact Owner buttons
 - `eventLogChatId`: optional chat ID for membership event logs
 
-Keep real tokens out of Git. Use `TELEGRAM_BOT_TOKEN` as an environment variable in production.
+Keep real tokens out of Git. Use `TELEGRAM_BOT_TOKEN` as an environment variable in production. The `/bin` and `/cl` Gist commands also require a GitHub personal access token with Gist creation permission in `GITHUB_TOKEN`.
 
 ## Command module format
 

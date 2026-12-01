@@ -1,5 +1,3 @@
-const moment = require("moment-timezone");
-
 module.exports = {
   config: { name: "botLogger", version: "2.1", author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍", category: "events" },
   onStart: async ({ bot, config, event }) => {
@@ -8,8 +6,9 @@ module.exports = {
     const oldStatus = event.old_chat_member && event.old_chat_member.status;
     const newStatus = event.new_chat_member && event.new_chat_member.status;
     if (!newStatus || oldStatus === newStatus) return;
-    const date = moment().tz("Asia/Dhaka").format("DD/MM/YYYY");
-    const time = moment().tz("Asia/Dhaka").format("hh:mm:ss A");
+    const now = new Date();
+    const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", day: "2-digit", month: "2-digit", year: "numeric" }).format(now);
+    const time = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(now);
     const chat = event.chat || {};
     const user = event.new_chat_member.user || {};
     const action = ["member", "administrator", "creator"].includes(newStatus) ? "BOT / MEMBER ADDED" : "BOT / MEMBER LEFT OR REMOVED";

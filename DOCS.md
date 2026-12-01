@@ -35,13 +35,19 @@ module.exports = {
     category: "utility",
     guide: "/example"
   },
-  onStart: async ({ bot, message, args, config, commands }) => {
+  onStart: async ({ bot, message, args, config, commands, role, getLang }) => {
     await bot.sendMessage(message.chat.id, "Hello from Telegram!");
+  },
+  onChat: async ({ bot, message, event }) => {
+    // Optional: handle ordinary incoming chat messages.
+  },
+  onEvent: async ({ bot, message, event }) => {
+    // Optional: handle ordinary messages and Telegram membership updates.
   }
 };
 ```
 
-Role levels: 0 = everyone, 1 = configured admins, 2 = owner only.
+Role levels: 0 = everyone, 1 = configured admins/current Telegram group admins, 2 = owner only. The runtime supplies `role`, module-specific `getLang(key, ...args)`, and `envCommands` to command handlers. Dotted-field reads such as `threadsData.get(chatId, "data.setting")` are supported by the JSON store.
 
 ## Telegram event modules
 

@@ -3,1109 +3,1129 @@
   "sourceRef": "main",
   "destinationRepository": "siyam-xpromex/siyam-TelegrambotV7",
   "destinationBranch": "telegram-port-v1",
-  "generatedAt": "2026-12-01",
-  "note": "Presence does not mean verified Telegram compatibility. Every command/event must be reviewed and tested before release.",
+  "updatedAt": "2026-12-01",
+  "summary": {
+    "sourceCommandFiles": 211,
+    "destinationTelegramCommandModules": 45,
+    "sourceCommandsPresent": 43,
+    "commandsPending": 146,
+    "commandsNotPortedForPlatformOrSafety": 21,
+    "sourceEventEntries": 11,
+    "eventEntriesPresent": 7
+  },
+  "important": "A file marked telegram-port-present has a Telegram implementation; this does not mean all 197 source commands have been ported. Messenger-only capabilities are not falsely emulated.",
   "commandFiles": [
     {
-      "path": "scripts/cmds/4k.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/4k.js",
+      "destination": "scripts/cmds/4k.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/Autolink.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/Autolink.js",
+      "destination": "scripts/cmds/Autolink.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/Chemical.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/Chemical.js",
+      "destination": "scripts/cmds/Chemical.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/Fbinfo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/Fbinfo.js",
+      "destination": "scripts/cmds/Fbinfo.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/Goru.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/Goru.js",
+      "destination": "scripts/cmds/Goru.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/Siyam_voice.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/Siyam_voice.js",
+      "destination": "scripts/cmds/Siyam_voice.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/ad.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ad.js",
+      "destination": "scripts/cmds/ad.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/adboxonly.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/adboxonly.js",
+      "destination": "scripts/cmds/adboxonly.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/addreply.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/addreply.js",
+      "destination": "scripts/cmds/addreply.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/adduser.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/adduser.js",
+      "destination": "scripts/cmds/adduser.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/adminonly.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/adminonly.js",
+      "destination": "scripts/cmds/adminonly.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/age.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/age.js",
+      "destination": "scripts/cmds/age.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/all.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/all.js",
+      "destination": "scripts/cmds/all.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/allbox.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/allbox.js",
+      "destination": "scripts/cmds/allbox.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/allgroup.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/allgroup.js",
+      "destination": "scripts/cmds/allgroup.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/allnick.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/allnick.js",
+      "destination": "scripts/cmds/allnick.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/allnoti.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/allnoti.js",
+      "destination": "scripts/cmds/allnoti.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/allout.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/allout.js",
+      "destination": "scripts/cmds/allout.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/animevideo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/animevideo.js",
+      "destination": "scripts/cmds/anime.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/anti_isis_leave.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/anti_isis_leave.js",
+      "destination": "scripts/cmds/anti_isis_leave.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/antiout.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/antiout.js",
+      "destination": "scripts/cmds/antiout.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/antiunsend.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/antiunsend.js",
+      "destination": "scripts/cmds/antiunsend.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/assets/font/BeVietnamPro-Bold.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/assets/font/BeVietnamPro-Bold.ttf",
+      "destination": "scripts/cmds/BeVietnamPro-Bold.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/assets/font/BeVietnamPro-Regular.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/assets/font/BeVietnamPro-Regular.ttf",
+      "destination": "scripts/cmds/BeVietnamPro-Regular.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/assets/font/BeVietnamPro-SemiBold.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/assets/font/BeVietnamPro-SemiBold.ttf",
+      "destination": "scripts/cmds/BeVietnamPro-SemiBold.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/assets/font/Kanit-SemiBoldItalic.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/assets/font/Kanit-SemiBoldItalic.ttf",
+      "destination": "scripts/cmds/Kanit-SemiBoldItalic.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/assets/hubble/nasa.json",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/assets/hubble/nasa.json",
+      "destination": "scripts/cmds/nasa.json",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/assets/image/bgWeather.jpg",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/assets/image/bgWeather.jpg",
+      "destination": "scripts/cmds/bgWeather.jpg",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/autoreact.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/autoreact.js",
+      "destination": "scripts/cmds/autoreact.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/autosetname.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/autosetname.js",
+      "destination": "scripts/cmds/autosetname.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/autotimer.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/autotimer.js",
+      "destination": "scripts/cmds/autotimer.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/baba.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/baba.js",
+      "destination": "scripts/cmds/baba.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/backupdata.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/backupdata.js",
+      "destination": "scripts/cmds/backupdata.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/balance.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/balance.js",
+      "destination": "scripts/cmds/balancec.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/ban.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/ban.js",
+      "destination": "scripts/cmds/ban.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/bin.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/bin.js",
+      "destination": "scripts/cmds/bin.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/block.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/block.js",
+      "destination": "scripts/cmds/block.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/bonk.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/bonk.js",
+      "destination": "scripts/cmds/bonk.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/bot.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/bot.js",
+      "destination": "scripts/cmds/bot.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/botnick.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/botnick.js",
+      "destination": "scripts/cmds/botnick.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/boxinfo.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/boxinfo.js",
+      "destination": "scripts/cmds/boxinfo.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/bridge.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/bridge.js",
+      "destination": "scripts/cmds/bridge.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/cache/autoseen.txt",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/cache/autoseen.txt",
+      "destination": "scripts/cmds/autoseen.txt",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/cache/canvas/AKASH.txt",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/cache/canvas/AKASH.txt",
+      "destination": "scripts/cmds/AKASH.txt",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/call.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/call.js",
+      "destination": "scripts/cmds/call.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/callcard.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/callcard.js",
+      "destination": "scripts/cmds/callcard.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/captain.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/captain.js",
+      "destination": "scripts/cmds/captain.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/caption.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/caption.js",
+      "destination": "scripts/cmds/caption.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/catbox.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/catbox.js",
+      "destination": "scripts/cmds/catbox.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/catbox2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/catbox2.js",
+      "destination": "scripts/cmds/catbox2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/catbox3.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/catbox3.js",
+      "destination": "scripts/cmds/catbox3.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/chipay.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/chipay.js",
+      "destination": "scripts/cmds/chipay.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/chud.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/chud.js",
+      "destination": "scripts/cmds/chud.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/chudi.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/chudi.js",
+      "destination": "scripts/cmds/chudi.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/ck.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ck.js",
+      "destination": "scripts/cmds/ck.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/cl.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/cl.js",
+      "destination": "scripts/cmds/cl.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/clear.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/clear.js",
+      "destination": "scripts/cmds/clear.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/cmd.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/cmd.js",
+      "destination": "scripts/cmds/cmd.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/cnprefix.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/cnprefix.js",
+      "destination": "scripts/cmds/cnprefix.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/config.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/config.js",
+      "destination": "scripts/cmds/config.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/count.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/count.js",
+      "destination": "scripts/cmds/count.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/customrankcard.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/customrankcard.js",
+      "destination": "scripts/cmds/customrankcard.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/cutereply.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/cutereply.js",
+      "destination": "scripts/cmds/cutereply.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/del.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/del.js",
+      "destination": "scripts/cmds/del.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/download.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/download.js",
+      "destination": "scripts/cmds/download.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/edit.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/edit.js",
+      "destination": "scripts/cmds/edit.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/emoji_voice.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/emoji_voice.js",
+      "destination": "scripts/cmds/emoji_voice.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/event.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/event.js",
+      "destination": "scripts/cmds/event.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fbcover.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fbcover.js",
+      "destination": "scripts/cmds/fbcover.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fbinfo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fbinfo.js",
+      "destination": "scripts/cmds/fbinfo.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/fblinks.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fblinks.js",
+      "destination": "scripts/cmds/fblinks.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/fchat.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fchat.js",
+      "destination": "scripts/cmds/fchat.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/file.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/file.js",
+      "destination": "scripts/cmds/file.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/filteruser.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/filteruser.js",
+      "destination": "scripts/cmds/filteruser.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fo.js",
+      "destination": "scripts/cmds/fo.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fonts/CourierPrime-Bold.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fonts/CourierPrime-Bold.ttf",
+      "destination": "scripts/cmds/CourierPrime-Bold.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fonts/CourierPrime-Regular.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fonts/CourierPrime-Regular.ttf",
+      "destination": "scripts/cmds/CourierPrime-Regular.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fonts/NotoColorEmoji.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fonts/NotoColorEmoji.ttf",
+      "destination": "scripts/cmds/NotoColorEmoji.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fonts/kalpurush ANSI.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fonts/kalpurush ANSI.ttf",
+      "destination": "scripts/cmds/kalpurush ANSI.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fonts/kalpurush.ttf",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fonts/kalpurush.ttf",
+      "destination": "scripts/cmds/kalpurush.ttf",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fork.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fork.js",
+      "destination": "scripts/cmds/fork.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fuck.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fuck.js",
+      "destination": "scripts/cmds/fuck.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fuck2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fuck2.js",
+      "destination": "scripts/cmds/fuck2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/fuck3.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/fuck3.js",
+      "destination": "scripts/cmds/fuck3.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/funny.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/funny.js",
+      "destination": "scripts/cmds/funny.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/gan.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/gan.js",
+      "destination": "scripts/cmds/gan.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/gay.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/gay.js",
+      "destination": "scripts/cmds/gay.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/gay2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/gay2.js",
+      "destination": "scripts/cmds/gay2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/gcimg.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/gcimg.js",
+      "destination": "scripts/cmds/gcimg.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/getfbstate.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/getfbstate.js",
+      "destination": "scripts/cmds/getfbstate.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/goatstore.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/goatstore.js",
+      "destination": "scripts/cmds/goatstore.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/goru2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/goru2.js",
+      "destination": "scripts/cmds/goru2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/group_Emoji.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/group_Emoji.js",
+      "destination": "scripts/cmds/group_Emoji.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/groupadmin.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/groupadmin.js",
+      "destination": "scripts/cmds/gcadmin.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/groupimage.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/groupimage.js",
+      "destination": "scripts/cmds/groupimage.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/groupinfo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/groupinfo.js",
+      "destination": "scripts/cmds/groupinfo.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/grouplock.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/grouplock.js",
+      "destination": "scripts/cmds/grouplock.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/groupname.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/groupname.js",
+      "destination": "scripts/cmds/groupname.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/hack.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/hack.js",
+      "destination": "scripts/cmds/hack.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/hadis.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/hadis.js",
+      "destination": "scripts/cmds/hadis.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/help.js",
-      "type": "command",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/cmds/help.js",
+      "destination": "scripts/cmds/help.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/hijla.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/hijla.js",
+      "destination": "scripts/cmds/hijla.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/hot.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/hot.js",
+      "destination": "scripts/cmds/hot.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/hug.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/hug.js",
+      "destination": "scripts/cmds/hug.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/ignoreonlyad.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ignoreonlyad.js",
+      "destination": "scripts/cmds/ignoreonlyad.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/ignoreonlyadbox.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ignoreonlyadbox.js",
+      "destination": "scripts/cmds/ignoreonlyadbox.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/imagine.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/imagine.js",
+      "destination": "scripts/cmds/imagine.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/imgur.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/imgur.js",
+      "destination": "scripts/cmds/imgur.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/inbox.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/inbox.js",
+      "destination": "scripts/cmds/inbox.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/info.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/info.js",
+      "destination": "scripts/cmds/info.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/islamic.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/islamic.js",
+      "destination": "scripts/cmds/islamic.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/jan.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/jan.js",
+      "destination": "scripts/cmds/jan.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/join.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/join.js",
+      "destination": "scripts/cmds/join.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/jsontomongodb.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/jsontomongodb.js",
+      "destination": "scripts/cmds/jsontomongodb.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/jsontosqlite.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/jsontosqlite.js",
+      "destination": "scripts/cmds/jsontosqlite.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/kick.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/kick.js",
+      "destination": "scripts/cmds/kick.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/kickall.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/kickall.js",
+      "destination": "scripts/cmds/kickall.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/kola.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/kola.js",
+      "destination": "scripts/cmds/kola.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/latti.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/latti.js",
+      "destination": "scripts/cmds/latti.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/liner.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/liner.js",
+      "destination": "scripts/cmds/liner.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/loadconfig.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/loadconfig.js",
+      "destination": "scripts/cmds/loadconfig.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/love.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/love.js",
+      "destination": "scripts/cmds/love.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/love2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/love2.js",
+      "destination": "scripts/cmds/love2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/love3.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/love3.js",
+      "destination": "scripts/cmds/love3.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/love4.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/love4.js",
+      "destination": "scripts/cmds/love4.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/mantion2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/mantion2.js",
+      "destination": "scripts/cmds/mantion2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/mention.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/mention.js",
+      "destination": "scripts/cmds/mention.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/mp3.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/mp3.js",
+      "destination": "scripts/cmds/mp3.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/murgi.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/murgi.js",
+      "destination": "scripts/cmds/murgi.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/murgi2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/murgi2.js",
+      "destination": "scripts/cmds/murgi2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/namaj.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/namaj.js",
+      "destination": "scripts/cmds/namaj.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/namaz.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/namaz.js",
+      "destination": "scripts/cmds/namaz.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/newcommand.eg.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/newcommand.eg.js",
+      "destination": "scripts/cmds/newcommand.eg.js",
+      "status": "example-not-loaded"
     },
     {
-      "path": "scripts/cmds/nick.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/nick.js",
+      "destination": "scripts/cmds/nick.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/nicknoti.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/nicknoti.js",
+      "destination": "scripts/cmds/nicknoti.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/nigga.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/nigga.js",
+      "destination": "scripts/cmds/nigga.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/nimda.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/nimda.js",
+      "destination": "scripts/cmds/nimda.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/nokia.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/nokia.js",
+      "destination": "scripts/cmds/nokia.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/notification.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/notification.js",
+      "destination": "scripts/cmds/notification.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/nude.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/nude.js",
+      "destination": "scripts/cmds/nude.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/out.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/out.js",
+      "destination": "scripts/cmds/out.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/owner.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/owner.js",
+      "destination": "scripts/cmds/owner.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/p.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/p.js",
+      "destination": "scripts/cmds/p.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/pair.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/pair.js",
+      "destination": "scripts/cmds/pair.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/pending.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/pending.js",
+      "destination": "scripts/cmds/pending.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/pet.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/pet.js",
+      "destination": "scripts/cmds/pet.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/pfp.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/pfp.js",
+      "destination": "scripts/cmds/pfp.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/poster.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/poster.js",
+      "destination": "scripts/cmds/poster.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/pp.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/pp.js",
+      "destination": "scripts/cmds/pp.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/prefix.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/prefix.js",
+      "destination": "scripts/cmds/prefix.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/propose.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/propose.js",
+      "destination": "scripts/cmds/propose.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/protect.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/protect.js",
+      "destination": "scripts/cmds/protect.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/qrgen.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/qrgen.js",
+      "destination": "scripts/cmds/qrgen.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/quran.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/quran.js",
+      "destination": "scripts/cmds/quran.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/rajakar.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/rajakar.js",
+      "destination": "scripts/cmds/rajakar.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/random.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/random.js",
+      "destination": "scripts/cmds/random.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/rank.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/rank.js",
+      "destination": "scripts/cmds/rank.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/rankup.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/rankup.js",
+      "destination": "scripts/cmds/rankup.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/refresh.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/refresh.js",
+      "destination": "scripts/cmds/refresh.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/restart.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/restart.js",
+      "destination": "scripts/cmds/restart.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/ruls.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ruls.js",
+      "destination": "scripts/cmds/ruls.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/sad.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sad.js",
+      "destination": "scripts/cmds/sad.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/say.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/say.js",
+      "destination": "scripts/cmds/say.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/sen.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sen.js",
+      "destination": "scripts/cmds/sen.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/sendnoti.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sendnoti.js",
+      "destination": "scripts/cmds/sendnoti.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/setalias.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setalias.js",
+      "destination": "scripts/cmds/setalias.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/setavt.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setavt.js",
+      "destination": "scripts/cmds/setavt.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/setlang.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setlang.js",
+      "destination": "scripts/cmds/setlang.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/setleave.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setleave.js",
+      "destination": "scripts/cmds/setleave.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/setname.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setname.js",
+      "destination": "scripts/cmds/setname.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/setrankup.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setrankup.js",
+      "destination": "scripts/cmds/setrankup.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/setrole.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setrole.js",
+      "destination": "scripts/cmds/setrole.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/setwelcome.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/setwelcome.js",
+      "destination": "scripts/cmds/setwelcome.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/sexvid.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sexvid.js",
+      "destination": "scripts/cmds/sexvid.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/shortcut.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/shortcut.js",
+      "destination": "scripts/cmds/shortcut.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/sing.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sing.js",
+      "destination": "scripts/cmds/sing.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/siyam_siyam5.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/siyam_siyam5.js",
+      "destination": "scripts/cmds/siyam_siyam5.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/sk.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sk.js",
+      "destination": "scripts/cmds/sk.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/smb.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/smb.js",
+      "destination": "scripts/cmds/smb.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/sorthelp.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/sorthelp.js",
+      "destination": "scripts/cmds/sorthelp.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/spamkick.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/spamkick.js",
+      "destination": "scripts/cmds/spamkick.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/ss.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ss.js",
+      "destination": "scripts/cmds/ss.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/supportgc.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/supportgc.js",
+      "destination": "scripts/cmds/supportgc.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/tag.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/tag.js",
+      "destination": "scripts/cmds/tag.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/text_voice.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/text_voice.js",
+      "destination": "scripts/cmds/text_voice.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/thread.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/thread.js",
+      "destination": "scripts/cmds/thread.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/tid.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/tid.js",
+      "destination": "scripts/cmds/tid.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/time.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/time.js",
+      "destination": "scripts/cmds/time.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/tmp/.gitkeep",
-      "type": "asset",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/tmp/.gitkeep",
+      "destination": "scripts/cmds/.gitkeep",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/translate.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/translate.js",
+      "destination": "scripts/cmds/translate.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/trigger.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/trigger.js",
+      "destination": "scripts/cmds/trigger.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/uid.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/uid.js",
+      "destination": "scripts/cmds/uid.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/undress.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/undress.js",
+      "destination": "scripts/cmds/undress.js",
+      "status": "not-ported-platform-limits-or-safety"
     },
     {
-      "path": "scripts/cmds/unsend.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/unsend.js",
+      "destination": "scripts/cmds/unsend.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/up2.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/up2.js",
+      "destination": "scripts/cmds/up2.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/update.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/update.js",
+      "destination": "scripts/cmds/update.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/upinfo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/upinfo.js",
+      "destination": "scripts/cmds/upinfo.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/uptime.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/uptime.js",
+      "destination": "scripts/cmds/up.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/user.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/user.js",
+      "destination": "scripts/cmds/user.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/userinfo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/userinfo.js",
+      "destination": "scripts/cmds/userinfo.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/v.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/v.js",
+      "destination": "scripts/cmds/v.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/vaggo.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/vaggo.js",
+      "destination": "scripts/cmds/vaggo.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/video.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/video.js",
+      "destination": "scripts/cmds/video.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/videocall.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/videocall.js",
+      "destination": "scripts/cmds/videocall.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/vut.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/vut.js",
+      "destination": "scripts/cmds/vut.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/wish.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/wish.js",
+      "destination": "scripts/cmds/wish.js",
+      "status": "telegram-port-present"
     },
     {
-      "path": "scripts/cmds/wl.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/wl.js",
+      "destination": "scripts/cmds/wl.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/xnx.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/xnx.js",
+      "destination": "scripts/cmds/xnx.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/xray.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/xray.js",
+      "destination": "scripts/cmds/xray.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/ytb.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/ytb.js",
+      "destination": "scripts/cmds/ytb.js",
+      "status": "pending-telegram-port"
     },
     {
-      "path": "scripts/cmds/🥚.js",
-      "type": "command",
-      "status": "not-yet-migrated"
+      "source": "scripts/cmds/🥚.js",
+      "destination": "scripts/cmds/🥚.js",
+      "status": "pending-telegram-port"
     }
   ],
   "eventFiles": [
     {
-      "path": "scripts/events/assets/.gitkeep",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/assets/.gitkeep",
+      "destination": "scripts/events/.gitkeep",
+      "status": "empty-folder-marker"
     },
     {
-      "path": "scripts/events/autoUpdateInfoThread.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/autoUpdateInfoThread.js",
+      "destination": "scripts/events/autoUpdateInfoThread.js",
+      "status": "telegram-event-present"
     },
     {
-      "path": "scripts/events/autoinvite.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/autoinvite.js",
+      "destination": "scripts/events/autoinvite.js",
+      "status": "telegram-event-present"
     },
     {
-      "path": "scripts/events/botLogger.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/botLogger.js",
+      "destination": "scripts/events/botLogger.js",
+      "status": "telegram-event-present"
     },
     {
-      "path": "scripts/events/checkwarn.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/checkwarn.js",
+      "destination": "scripts/events/checkwarn.js",
+      "status": "telegram-event-present"
     },
     {
-      "path": "scripts/events/data/.gitkeep",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/data/.gitkeep",
+      "destination": "scripts/events/.gitkeep",
+      "status": "empty-folder-marker"
     },
     {
-      "path": "scripts/events/leave.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/leave.js",
+      "destination": "scripts/events/leave.js",
+      "status": "telegram-event-present"
     },
     {
-      "path": "scripts/events/newcommandevent.eg.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/newcommandevent.eg.js",
+      "destination": "scripts/events/newcommandevent.eg.js",
+      "status": "example-not-loaded"
     },
     {
-      "path": "scripts/events/onEvent.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/onEvent.js",
+      "destination": "scripts/events/onEvent.js",
+      "status": "telegram-event-present"
     },
     {
-      "path": "scripts/events/tmp/.gitkeep",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/tmp/.gitkeep",
+      "destination": "scripts/events/.gitkeep",
+      "status": "empty-folder-marker"
     },
     {
-      "path": "scripts/events/welcome.js",
-      "status": "present-in-destination-needs-telegram-review"
+      "source": "scripts/events/welcome.js",
+      "destination": "scripts/events/welcome.js",
+      "status": "telegram-event-present"
     }
   ]
 }

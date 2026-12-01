@@ -7,9 +7,8 @@ module.exports = {
     name: "adminonly",
     aliases: ["adonly", "onlyad", "onlyadmin", "vip"],
     version: "3.2",
-    author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 5,
-    role: 2,
+    role: 1,
     description: { en: "Toggle admin-only mode" },
     category: "owner",
     guide: "{pn} on | off"

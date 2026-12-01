@@ -21,13 +21,10 @@ async function sendAt(bot, id) {
   const state = pages.get(id);
   if (!state) return null;
   const item = state.list[state.index];
-  const { commonKeyboard, mergeKeyboard } = require("./inlineButtons");
   const rows = [];
   if (state.index + 1 < state.list.length) {
     rows.push([{ text: "▶️ Next Video", callback_data: `vidnext:${id}` }]);
   }
-  const common = commonKeyboard(state.config);
-  if (common) rows.push(...common.inline_keyboard);
   const options = {
     caption: String(item.caption || state.caption || "").slice(0, 1024),
     reply_markup: rows.length ? { inline_keyboard: rows } : undefined,

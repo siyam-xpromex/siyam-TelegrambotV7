@@ -65,7 +65,12 @@ module.exports = {
       await bot.sendMessage(event.chat.id, specialRulesMessage);
       return;
     }
-    const text = `🌸 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 🌸
+    const template = config.settings?.welcomeMessage;
+    const text = template
+      ? template.replace(/\\{userName\\}/g, userName)
+          .replace(/\\{groupName\\}/g, event.chat.title || "Group")
+          .replace(/\\{addedBy\\}/g, event.addedBy || "Telegram member")
+      : `🌸 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 🌸
 ━━━━━━━━━━━━
 🌷 𝐍𝐚𝐦𝐞: ${userName}
 🏷️ 𝐆𝐫𝐨𝐮𝐩: ${event.chat.title || "Group"}

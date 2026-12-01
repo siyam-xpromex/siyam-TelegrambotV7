@@ -16,7 +16,7 @@ module.exports = {
     const chatId = message.chat.id;
     const action = String(args[0] || "").toLowerCase();
     const targetArg = action === "unban" ? args[1] : args[0];
-    const target = message.reply_to_message?.from?.id || (targetArg && /^-?\\d+$/.test(targetArg) ? Number(targetArg) : null);
+    const target = message.reply_to_message?.from?.id || (targetArg && /^-?\d+$/.test(targetArg) ? Number(targetArg) : null);
     if (!target) {
       return bot.sendMessage(chatId, "⚠️ Reply to a user's message or provide their numeric Telegram user ID.");
     }

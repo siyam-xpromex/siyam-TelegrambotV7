@@ -14,8 +14,13 @@ function makeItems(items) {
 async function sendVideoPage({ bot, chatId, userId, items, caption, config, stateId }) {
   const list = makeItems(items);
   if (!list.length) throw new Error("No valid video items supplied");
+  const now = Date.now();
+  for (const [key, state] of pages) {
+    if (now - Number(state.lastUsed || state.createdAt || 0) > 30 * 60 * 1000) pages.delete(key);
+  }
+  while (pages.size >= 500) pages.delete(pages.keys().next().value);
   const id = stateId || String(++sequence);
-  pages.set(id, { list, index: 0, chatId: String(chatId), userId: String(userId), caption, config });
+  pages.set(id, { list, index: 0, chatId: String(chatId), userId: String(userId), caption, config, createdAt: now, lastUsed: now });
   return sendAt(bot, id);
 }
 
@@ -72,6 +77,7 @@ async function handleVideoCallback(bot, query) {
   // Keep earlier video messages, but remove their one-time Next button.
   await bot.editMessageReplyMarkup(common, oldMessage).catch(() => null);
   state.index += 1;
+  state.lastUsed = Date.now();
   try {
     await sendAt(bot, id);
   } catch (error) {

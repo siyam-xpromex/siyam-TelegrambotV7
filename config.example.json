@@ -4,6 +4,8 @@
   "prefix": "/",
   "ownerId": "এখানে নিজের Telegram numeric user ID বসাও",
   "adminIds": [],
+  "eventLogChatId": "",
+  "warnData": {},
   "whitelist": {
     "enabled": false,
     "userIds": []
@@ -14,6 +16,8 @@
   },
   "contactUsername": "এখানে Telegram username বসাও",
   "settings": {
-    "polling": true
+    "polling": true,
+    "sendLeaveMessage": false,
+    "leaveMessage": "{userName} {type} the group"
   }
 }

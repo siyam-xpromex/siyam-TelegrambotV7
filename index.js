@@ -63,6 +63,28 @@ const context = {
   }
 };
 
+function makeGetLang(mod) {
+  return (key, ...args) => {
+    const language = config.language || "en";
+    let value = mod?.langs?.[language]?.[key] ?? mod?.langs?.en?.[key] ?? key;
+    value = String(value);
+    return value.replace(/%(\\d+)/g, (_, number) => String(args[Number(number) - 1] ?? ""));
+  };
+}
+
+async function resolveRole(userId, chatId) {
+  const id = String(userId ?? "");
+  if (id && id === String(config.ownerId ?? "")) return 2;
+  if ((config.adminIds || []).map(String).includes(id)) return 1;
+  if (chatId != null && Number(chatId) < 0 && id) {
+    try {
+      const member = await bot.getChatMember(chatId, Number(id));
+      if (["administrator", "creator"].includes(member.status)) return 1;
+    } catch {}
+  }
+  return 0;
+}
+
 function parseCommand(text) {
   const configuredPrefix = config.prefix || "/";
   if (!text) return null;
@@ -90,7 +112,11 @@ async function dispatchEvent(event, message = null) {
   for (const mod of events) {
     if (typeof mod.onStart !== "function") continue;
     try {
-      await mod.onStart({ ...context, ...legacy, event, message: legacy.message, rawMessage: message });
+      await mod.onStart({
+        ...context, ...legacy, event, message: legacy.message, rawMessage: message,
+        getLang: makeGetLang(mod),
+        role: await resolveRole(event.user?.id ?? event.from?.id, event.chat?.id)
+      });
     } catch (error) {
       console.error("[EVENT:" + (mod.config?.name || "unknown") + "]", error);
     }
@@ -115,7 +141,10 @@ async function dispatchEvent(event, message = null) {
         ...legacy,
         event: commandEvent,
         message: legacy.message,
-        rawMessage: message
+        rawMessage: message,
+        getLang: makeGetLang(command),
+        role: await resolveRole(commandEvent.senderID, commandEvent.threadID),
+        envCommands: { [command.config.name]: command.config.envConfig || {} }
       });
     } catch (error) {
       console.error("[COMMAND_EVENT:" + (command.config?.name || "unknown") + "]", error);
@@ -129,7 +158,12 @@ async function dispatchChat(message) {
   for (const command of new Set(commands.values())) {
     if (typeof command.onChat !== "function" && typeof command.handleEvent !== "function") continue;
     try {
-      const payload = { ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message };
+      const payload = {
+        ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message,
+        getLang: makeGetLang(command),
+        role: await resolveRole(message.from.id, message.chat.id),
+        envCommands: { [command.config.name]: command.config.envConfig || {} }
+      };
       if (typeof command.onChat === "function") await command.onChat(payload);
       if (typeof command.handleEvent === "function") await command.handleEvent(payload);
       if (typeof command.onEvent === "function") await command.onEvent(payload);
@@ -156,7 +190,10 @@ bot.on("message", async message => {
           event: legacyReply.event,
           Reply: replyRecord,
           commandName: replyRecord.commandName,
-          rawMessage: message
+          rawMessage: message,
+          getLang: makeGetLang(replyCommand),
+          role: await resolveRole(message.from?.id, message.chat?.id),
+          envCommands: { [replyCommand.config.name]: replyCommand.config.envConfig || {} }
         });
       }
     }
@@ -183,7 +220,10 @@ bot.on("message", async message => {
       rawMessage: message,
       args: parsed.args,
       commandName: parsed.commandName,
-      prefix: parsed.prefix
+      prefix: parsed.prefix,
+      role: verdict.role ?? await resolveRole(message.from.id, message.chat.id),
+      getLang: makeGetLang(parsed.command),
+      envCommands: { [parsed.command.config.name]: parsed.command.config.envConfig || {} }
     });
   } catch (error) {
     console.error("[MESSAGE_HANDLER]", error);
@@ -217,7 +257,8 @@ bot.on("message_reaction", async update => {
       },
       Reaction: record,
       commandName: record.commandName,
-      role: isOwner ? 2 : isAdmin ? 1 : 0
+      role: isOwner ? 2 : isAdmin ? 1 : 0,
+      getLang: makeGetLang(command)
     });
   } catch (error) {
     console.error("[MESSAGE_REACTION]", error);

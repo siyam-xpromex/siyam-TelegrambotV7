@@ -24,7 +24,9 @@ if (!token || /এখানে|PUT_|YOUR_/i.test(token)) {
 }
 
 const bot = new TelegramBot(token, {
-  polling: config.settings?.polling !== false
+  polling: config.settings?.polling === false ? false : {
+    params: { allowed_updates: ["message", "my_chat_member", "chat_member"] }
+  }
 });
 const commands = loadCommands(path.join(root, "scripts", "cmds"));
 const events = loadEvents(path.join(root, "scripts", "events"));
@@ -33,7 +35,7 @@ const context = { bot, config, commands, events };
 function parseCommand(text) {
   const prefix = config.prefix || "/";
   if (!text || !text.startsWith(prefix)) return null;
-  const parts = text.slice(prefix.length).trim().split(/\s+/);
+  const parts = text.slice(prefix.length).trim().split(/\\s+/);
   const first = (parts.shift() || "").split("@")[0].toLowerCase();
   if (!first) return null;
   const command = commands.get(first) ||
@@ -43,12 +45,26 @@ function parseCommand(text) {
   return command ? { command, args: parts, commandName: first, prefix } : null;
 }
 
+async function dispatchEvent(event, message = null) {
+  for (const module of events) {
+    if (typeof module.onStart !== "function") continue;
+    try {
+      await module.onStart({ ...context, message, event });
+    } catch (error) {
+      console.error(`[EVENT:${module.config?.name || "unknown"}]`, error);
+    }
+  }
+}
+
 bot.on("message", async message => {
   try {
-    for (const event of events) {
-      if (typeof event.onStart === "function") {
-        await event.onStart({ ...context, message });
+    if (Array.isArray(message.new_chat_members)) {
+      for (const user of message.new_chat_members) {
+        await dispatchEvent({ type: "new_chat_members", chat: message.chat, user, addedBy: message.from?.first_name, message }, message);
       }
+    }
+    if (message.left_chat_member) {
+      await dispatchEvent({ type: "left_chat_member", chat: message.chat, user: message.left_chat_member, message }, message);
     }
     const parsed = parseCommand(message.text);
     if (!parsed) return;
@@ -67,6 +83,28 @@ bot.on("message", async message => {
   } catch (error) {
     console.error("[MESSAGE_HANDLER]", error);
   }
+});
+
+bot.on("my_chat_member", update => {
+  dispatchEvent({
+    type: "my_chat_member",
+    chat: update.chat,
+    from: update.from,
+    old_chat_member: update.old_chat_member,
+    new_chat_member: update.new_chat_member,
+    user: update.new_chat_member?.user
+  }).catch(error => console.error("[MY_CHAT_MEMBER]", error));
+});
+
+bot.on("chat_member", update => {
+  dispatchEvent({
+    type: "chat_member",
+    chat: update.chat,
+    from: update.from,
+    old_chat_member: update.old_chat_member,
+    new_chat_member: update.new_chat_member,
+    user: update.new_chat_member?.user
+  }).catch(error => console.error("[CHAT_MEMBER]", error));
 });
 
 bot.on("polling_error", error => console.error("[TELEGRAM_POLLING]", error.message));
@@ -88,7 +126,7 @@ if (nativeCommands.length) {
 console.log(`Telegram bot started | commands: ${new Set(commands.values()).size} | events: ${events.length}`);
 
 async function shutdown(signal) {
-  console.log(`\n${signal} received; stopping Telegram polling...`);
+  console.log(`\\n${signal} received; stopping Telegram polling...`);
   try { await bot.stopPolling(); } catch (error) {
     console.error("[SHUTDOWN]", error.message);
   }

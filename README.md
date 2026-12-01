@@ -18,7 +18,7 @@
    - `prefix`: command prefix; default `/`।
 6. চালু করতে `npm start` দিন।
 
-Token চাইলে environment variable হিসেবেও দিতে পারবেন: `TELEGRAM_BOT_TOKEN`। Environment variable থাকলে সেটিই config-এর token-এর ওপর অগ্রাধিকার পাবে। Token কখনো GitHub-এ প্রকাশ করবেন না।
+Deployment-এ `config.json` ছাড়াও environment variable ব্যবহার করা যায়: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_ID`, `TELEGRAM_ADMIN_IDS` (comma-separated), `TELEGRAM_BOT_USERNAME`, `TELEGRAM_OWNER_USERNAME`, `TELEGRAM_PREFIX`, `TELEGRAM_EVENT_LOG_CHAT_ID`। এগুলো থাকলে config template-এর মান override করবে। Token কখনো GitHub-এ প্রকাশ করবেন না।
 
 ## Root files
 

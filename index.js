@@ -68,7 +68,7 @@ function makeGetLang(mod) {
     const language = config.language || "en";
     let value = mod?.langs?.[language]?.[key] ?? mod?.langs?.en?.[key] ?? key;
     value = String(value);
-    return value.replace(/%(\\d+)/g, (_, number) => String(args[Number(number) - 1] ?? ""));
+    return value.replace(/%(\d+)/g, (_, number) => String(args[Number(number) - 1] ?? ""));
   };
 }
 
@@ -156,10 +156,10 @@ async function dispatchChat(message) {
   if (!message.from || message.from.is_bot) return;
   const legacy = makeLegacyContext(bot, config, message, { commands });
   for (const command of new Set(commands.values())) {
-    if (typeof command.onChat !== "function" && typeof command.handleEvent !== "function") continue;
+    if (typeof command.onChat !== "function" && typeof command.handleEvent !== "function" && typeof command.onEvent !== "function") continue;
     try {
       const payload = {
-        ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message,
+        ...context, ...legacy, event: legacy.event, message: legacy.message, rawMessage: message, commandName: command.config.name,
         getLang: makeGetLang(command),
         role: await resolveRole(message.from.id, message.chat.id),
         envCommands: { [command.config.name]: command.config.envConfig || {} }

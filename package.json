@@ -5,9 +5,11 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "check": "node --check index.js && node --check bot/access.js && node --check bot/loadCommands.js && node --check bot/loadEvents.js"
+    "check": "node --check index.js && node --check bot/access.js && node --check bot/loadCommands.js && node --check bot/loadEvents.js && for f in scripts/events/*.js; do node --check \"$f\" || exit 1; done"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "node-telegram-bot-api": "^0.66.0"
   }

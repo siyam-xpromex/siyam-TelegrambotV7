@@ -1,6 +1,8 @@
 {
   "telegramToken": "টেলিগ্রাম-বট-টোকেন-এখানে-বসাও",
   "botName": "SIYAM Telegram Bot",
+  "botUsername": "এখানে-বটের-ইউজারনেম",
+  "ownerUsername": "এখানে-Owner-এর-ইউজারনেম",
   "prefix": "/",
   "ownerId": "এখানে-নিজের-টেলিগ্রাম-আইডি",
   "adminIds": [],

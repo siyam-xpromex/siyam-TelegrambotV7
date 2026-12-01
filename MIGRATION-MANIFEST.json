@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 79,
-    "sourceCommandsPorted": 76,
-    "commandsPending": 99,
+    "destinationTelegramCommandModules": 85,
+    "sourceCommandsPorted": 82,
+    "commandsPending": 93,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -211,7 +211,7 @@
     {
       "source": "scripts/cmds/bot.js",
       "destination": "scripts/cmds/bot.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/botnick.js",
@@ -721,7 +721,7 @@
     {
       "source": "scripts/cmds/out.js",
       "destination": "scripts/cmds/out.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/owner.js",
@@ -826,7 +826,7 @@
     {
       "source": "scripts/cmds/sad.js",
       "destination": "scripts/cmds/sad.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/say.js",
@@ -971,7 +971,7 @@
     {
       "source": "scripts/cmds/trigger.js",
       "destination": "scripts/cmds/trigger.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/uid.js",
@@ -1001,7 +1001,7 @@
     {
       "source": "scripts/cmds/upinfo.js",
       "destination": "scripts/cmds/upinfo.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/uptime.js",
@@ -1011,7 +1011,7 @@
     {
       "source": "scripts/cmds/user.js",
       "destination": "scripts/cmds/user.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/userinfo.js",

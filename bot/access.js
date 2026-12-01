@@ -20,8 +20,11 @@ module.exports.check = async (msg, commandConfig, config, bot) => {
   if (isOwner || isAdmin) return { ok: true };
   if (config.whitelist?.enabled && !(config.whitelist.userIds || []).map(String).includes(userId))
     return { ok: false, message: "⛔ এই বট ব্যবহারের অনুমতি আপনার নেই।" };
-  if (config.adminOnly?.enabled && !(config.adminOnly.ignoreCommands || []).includes(commandConfig.name))
-    return { ok: false, message: "🔒 বর্তমানে বট Admin-only মোডে আছে।" };
+  const ignored = (config.adminOnly?.ignoreCommands || []).includes(commandConfig.name);
+  const globalOnly = Boolean(config.adminOnly?.enabled);
+  const chatOnly = (config.adminOnlyChats || []).map(String).includes(String(msg.chat?.id));
+  if ((globalOnly || chatOnly) && !ignored)
+    return { ok: false, message: "🔒 বর্তমানে এই বট/গ্রুপ Admin-only মোডে আছে।" };
   if (commandConfig.role === 1)
     return { ok: false, message: "⛔ এই কমান্ডের জন্য গ্রুপ Admin বা Bot Admin হতে হবে।" };
   return { ok: true };

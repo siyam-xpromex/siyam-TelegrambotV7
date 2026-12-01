@@ -4,8 +4,10 @@
   "prefix": "/",
   "ownerId": "এখানে-নিজের-টেলিগ্রাম-আইডি",
   "adminIds": [],
+  "eventLogChatId": "",
+  "warnData": {},
   "whitelist": { "enabled": false, "userIds": [] },
   "adminOnly": { "enabled": false, "ignoreCommands": ["start", "help"] },
   "contactUsername": "এখানে-যোগাযোগ-ইউজারনেম",
-  "settings": { "polling": true }
+  "settings": { "polling": true, "sendLeaveMessage": false, "leaveMessage": "{userName} {type} the group" }
 }

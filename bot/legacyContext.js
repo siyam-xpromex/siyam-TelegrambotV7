@@ -68,7 +68,7 @@ function makeLegacyContext(bot, config, message, parsed = {}) {
       const file = payload.attachment;
       if (file) {
         const stream = typeof file === "string" ? file : file;
-        const ext = typeof file === "string" ? path.extname(file).toLowerCase() : "";
+        const ext = path.extname(typeof file === "string" ? file : (file.path || file.filename || "")).toLowerCase();
         const method = [".jpg",".jpeg",".png",".webp"].includes(ext) ? "sendPhoto" :
           [".mp4",".mov",".m4v"].includes(ext) ? "sendVideo" : "sendDocument";
         const result = await bot[method](target, stream, { ...opts, caption: String(text).slice(0,1024) });

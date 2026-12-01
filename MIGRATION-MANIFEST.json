@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 71,
-    "sourceCommandsPorted": 68,
-    "commandsPending": 107,
+    "destinationTelegramCommandModules": 76,
+    "sourceCommandsPorted": 73,
+    "commandsPending": 102,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -271,7 +271,7 @@
     {
       "source": "scripts/cmds/catbox3.js",
       "destination": "scripts/cmds/catbox3.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/chipay.js",
@@ -776,7 +776,7 @@
     {
       "source": "scripts/cmds/protect.js",
       "destination": "scripts/cmds/protect.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/qrgen.js",
@@ -806,12 +806,12 @@
     {
       "source": "scripts/cmds/rankup.js",
       "destination": "scripts/cmds/rankup.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/refresh.js",
       "destination": "scripts/cmds/refresh.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/restart.js",
@@ -871,7 +871,7 @@
     {
       "source": "scripts/cmds/setrankup.js",
       "destination": "scripts/cmds/setrankup.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/setrole.js",

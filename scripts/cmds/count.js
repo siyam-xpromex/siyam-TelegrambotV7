@@ -31,7 +31,15 @@ module.exports = {
       member = { userID: String(event.from.id), name: [event.from.first_name,event.from.last_name].filter(Boolean).join(" "), count: 0, inGroup: true };
       row.members.push(member);
     }
+    const oldLevel = Math.floor(Math.sqrt(Number(member.count || 0) / 10));
     member.count = Number(member.count || 0) + 1;
+    const newLevel = Math.floor(Math.sqrt(member.count / 10));
     await threadsData.set(event.chat.id, row.members, "members");
+    if (newLevel > oldLevel) {
+      const template = config.rankupMessages?.[String(event.chat.id)] || "🎉 {userName} reached Level {level}!";
+      const text = template.replace(/\\{userName\\}/g, member.name || String(event.from.id))
+        .replace(/\\{level\\}/g, String(newLevel)).replace(/\\{oldLevel\\}/g, String(oldLevel));
+      await bot.sendMessage(event.chat.id, text).catch(() => null);
+    }
   }
 };

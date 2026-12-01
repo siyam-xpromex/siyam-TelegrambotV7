@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "node-telegram-bot-api": "^0.66.0",
-    "axios": "^1.7.9"
+    "axios": "^1.7.9",
+    "qrcode": "^1.5.4"
   }
 }

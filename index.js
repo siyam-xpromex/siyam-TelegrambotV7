@@ -228,7 +228,10 @@ const nativeCommands = [...new Set(commands.values())]
   .filter(item => item.config.name && /^[a-z0-9_]{1,32}$/i.test(item.config.name))
   .map(item => ({
     command: item.config.name.toLowerCase(),
-    description: String(item.config.shortDescription || item.config.description?.en || item.config.description || item.config.name).slice(0, 256)
+    description: String(
+      (typeof item.config.shortDescription === "string" ? item.config.shortDescription : item.config.shortDescription?.en || item.config.shortDescription?.bn) ||
+      item.config.description?.en || item.config.description?.bn || item.config.description || item.config.name
+    ).slice(0, 256)
   }))
   .slice(0, 100);
 if (nativeCommands.length) bot.setMyCommands(nativeCommands).catch(error => console.error("[SET_COMMANDS]", error.message));

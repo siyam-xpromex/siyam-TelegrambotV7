@@ -138,8 +138,7 @@ function makeLegacyContext(bot, config, message, parsed = {}) {
     bot, api, event, message: legacyMessage, rawMessage: message, args,
     prefix: parsed.prefix || config.prefix || "/",
     commandName: parsed.commandName,
-    config, commands: parsed.commands,
-    usersData: undefined, threadsData: undefined
+    config, commands: parsed.commands
   };
 }
 

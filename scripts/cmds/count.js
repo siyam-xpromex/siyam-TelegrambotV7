@@ -22,7 +22,7 @@ module.exports = {
     }
     return bot.sendMessage(message.chat.id, "📊 YOUR MESSAGE COUNT\n" + (own?.count || 0) + "\n\nUse /count all to view the top 30 recorded members.");
   },
-  onChat: async ({ threadsData, usersData, event }) => {
+  onChat: async ({ bot, config, threadsData, event }) => {
     if (!event.chat || !["group","supergroup"].includes(event.chat.type) || !event.from) return;
     const row = await threadsData.get(event.chat.id);
     row.members = Array.isArray(row.members) ? row.members : [];

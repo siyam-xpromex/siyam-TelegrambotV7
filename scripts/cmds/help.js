@@ -83,7 +83,7 @@ ${lines}
         return true;
       }
       const guide = typeof cmd.config.guide === "string"
-        ? cmd.config.guide.replace(/\\{pn\\}/g, "/" + cmd.config.name)
+        ? cmd.config.guide.replace(/\{pn\}/g, "/" + cmd.config.name)
         : (cmd.config.guide?.en || cmd.config.guide?.bn || cmd.config.name);
       const description = cmd.config.longDescription || cmd.config.shortDescription ||
         cmd.config.description?.en || cmd.config.description?.bn || "No description";

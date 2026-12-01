@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 85,
-    "sourceCommandsPorted": 82,
-    "commandsPending": 93,
+    "destinationTelegramCommandModules": 88,
+    "sourceCommandsPorted": 85,
+    "commandsPending": 90,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -196,7 +196,7 @@
     {
       "source": "scripts/cmds/bin.js",
       "destination": "scripts/cmds/bin.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/block.js",
@@ -291,12 +291,12 @@
     {
       "source": "scripts/cmds/ck.js",
       "destination": "scripts/cmds/ck.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/cl.js",
       "destination": "scripts/cmds/cl.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/clear.js",

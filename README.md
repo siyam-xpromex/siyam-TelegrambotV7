@@ -12,7 +12,9 @@
    - `telegramToken`: এখানে Telegram token বসাও (BotFather থেকে পাওয়া token)।
    - `ownerId`: এখানে নিজের Telegram numeric user ID বসাও।
    - `adminIds`: অতিরিক্ত admin-দের numeric ID যোগ করো।
-   - `contactUsername`: নিজের Telegram username বসাও, @ ছাড়া।
+   - `ownerUsername`: Owner-এর Telegram username বসাও, @ ছাড়া (Contact Owner button)।
+   - `botUsername`: নিজের bot username বসাও, @ ছাড়া (Add Bot to Group button)।
+   - `eventLogChatId`: চাইলে event log chat ID বসাও।
    - `prefix`: command prefix; default `/`।
 6. চালু করতে `npm start` দিন।
 
@@ -21,7 +23,7 @@ Token চাইলে environment variable হিসেবেও দিতে �
 ## Root files
 
 - `index.js`: Telegram polling runtime, command/event dispatch ও native bot command registration।
-- `config.json`: ব্যক্তিগত runtime configuration; token এখানে বসাতে হবে।
+- `config.json`: ব্যক্তিগত runtime configuration; `config.example.json` কপি করে তৈরি করতে হবে। এটি `.gitignore`-এ আছে, তাই token GitHub-এ যাবে না।
 - `config.example.json`: নিরাপদ configuration template।
 - `package.json`: Node.js dependency ও run scripts।
 - `Dockerfile`, `.dockerignore`: Docker deployment।
@@ -35,8 +37,11 @@ Token চাইলে environment variable হিসেবেও দিতে �
 - `scripts/events/`: event modules।
 - `bot/loadCommands.js` এবং `bot/loadEvents.js`: module loader।
 - `bot/access.js`: owner/admin/whitelist/role access control।
+- `bot/legacyContext.js`: পুরোনো command signature-এর Telegram compatibility layer।
+- `bot/videoPager.js`: Next button দিয়ে পরের ভিডিও নতুন message হিসেবে পাঠায়।
+- `MIGRATION-MANIFEST.json`: source command/event অনুযায়ী port status।
 
-Command modules-এর মূল metadata—যেমন author, version, role, aliases, description ও guide—নিজ নিজ ফাইলে রাখা হবে। Telegram-এ সমতুল্য না থাকা Messenger-only feature-কে কাজ করছে বলে দেখানো হবে না; সেগুলোর জন্য আলাদা Telegram implementation দরকার।
+Command modules-এর metadata ও folder structure রাখা হয়েছে। তবে source-এর সব ১৯৭টি JavaScript command এখনো Telegram-এ port করা হয়নি। কোনগুলো port হয়েছে, কোনগুলো pending এবং কোনগুলো Telegram platform limitation বা safety কারণে বাদ—তা `MIGRATION-MANIFEST.json`-এ দেখানো আছে। Messenger-only feature-কে কাজ করছে বলে দেখানো হয়নি।
 
 ## চালানোর কমান্ড
 
@@ -45,7 +50,7 @@ npm install
 npm start
 ```
 
-Syntax check (runtime entry ও core loader files):
+Syntax check এবং command/event module load smoke test:
 
 ```bash
 npm run check

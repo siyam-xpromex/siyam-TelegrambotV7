@@ -41,7 +41,7 @@ Deployment-এ `config.json` ছাড়াও environment variable ব্যব�
 - `bot/videoPager.js`: Next button দিয়ে পরের ভিডিও নতুন message হিসেবে পাঠায়।
 - `MIGRATION-MANIFEST.json`: source command/event অনুযায়ী port status।
 
-Command modules-এর metadata ও folder structure রাখা হয়েছে। তবে source-এর সব ১৯৭টি JavaScript command এখনো Telegram-এ port করা হয়নি। কোনগুলো port হয়েছে, কোনগুলো pending এবং কোনগুলো Telegram platform limitation বা safety কারণে বাদ—তা `MIGRATION-MANIFEST.json`-এ দেখানো আছে। Messenger-only feature-কে কাজ করছে বলে দেখানো হয়নি।
+Command modules-এর metadata ও folder structure রাখা হয়েছে। বর্তমান branch snapshot-এ source-এর ১৯৭টি JavaScript command-এর মধ্যে ৫৮টি Telegram-এ port হয়েছে; ১১৭টি pending, ২১টি platform limitation/safety কারণে বাদ, এবং ১টি example হিসেবে load হয় না। কোন ফাইলের অবস্থা কী, তা `MIGRATION-MANIFEST.json`-এ দেখানো আছে। এই হিসাব পরিবর্তিত হতে পারে। Messenger-only feature-কে কাজ করছে বলে দেখানো হয়নি।
 
 ## চালানোর কমান্ড
 

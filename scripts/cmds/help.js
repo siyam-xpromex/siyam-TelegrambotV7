@@ -53,8 +53,6 @@ module.exports = {
         callback_data: `help:cat:${category}`
       })));
     }
-    const common = require("../../bot/inlineButtons").commonKeyboard(config);
-    if (common) keyboard.push(...common.inline_keyboard);
     const lines = categoryNames.map(category =>
       `\n📂 『 ${category.toUpperCase()} 』 · ${categories[category].length}\n` +
       categories[category].map(cmd => `   ➥ ${cmd.config.name}`).join("\n")
@@ -74,7 +72,7 @@ ${lines}
 
   onCallback: async function ({ bot, query, commands, config }) {
     const data = String(query.data || "");
-    if (!data.startsWith("help:cat:")) return false;
+    if (!data.startsWith("help:")) return false;
     if (data.startsWith("help:cmd:")) {
       const name = data.slice("help:cmd:".length).toLowerCase();
       const cmd = [...new Set(commands.values())].find(item =>

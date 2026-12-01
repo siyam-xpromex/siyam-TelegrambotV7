@@ -68,7 +68,8 @@ function parseCommand(text) {
   const parts = text.slice(prefix.length).trim().split(/\s+/);
   const first = (parts.shift() || "").split("@")[0].toLowerCase();
   if (!first) return null;
-  const command = commands.get(first) ||
+  const customTarget = config.customAliases?.[first];
+  const command = commands.get(first) || (customTarget ? commands.get(String(customTarget).toLowerCase()) : null) ||
     [...new Set(commands.values())].find(item =>
       (item.config.aliases || []).some(alias => String(alias).toLowerCase() === first)
     );

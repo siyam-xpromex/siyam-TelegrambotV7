@@ -25,6 +25,12 @@ try {
   console.error("Configuration could not be loaded. Copy config.example.json to config.json.", error.message);
   process.exit(1);
 }
+if (process.env.TELEGRAM_OWNER_ID) config.ownerId = process.env.TELEGRAM_OWNER_ID;
+if (process.env.TELEGRAM_ADMIN_IDS) config.adminIds = process.env.TELEGRAM_ADMIN_IDS.split(",").map(value => value.trim()).filter(Boolean);
+if (process.env.TELEGRAM_BOT_USERNAME) config.botUsername = process.env.TELEGRAM_BOT_USERNAME.replace(/^@/, "");
+if (process.env.TELEGRAM_OWNER_USERNAME) config.ownerUsername = process.env.TELEGRAM_OWNER_USERNAME.replace(/^@/, "");
+if (process.env.TELEGRAM_PREFIX) config.prefix = process.env.TELEGRAM_PREFIX;
+if (process.env.TELEGRAM_EVENT_LOG_CHAT_ID) config.eventLogChatId = process.env.TELEGRAM_EVENT_LOG_CHAT_ID;
 const token = process.env.TELEGRAM_BOT_TOKEN || config.telegramToken;
 if (!token || /এখানে|PUT_|YOUR_/i.test(token)) {
   console.error("config.json-এর telegramToken-এ BotFather token বসান অথবা TELEGRAM_BOT_TOKEN environment variable দিন।");

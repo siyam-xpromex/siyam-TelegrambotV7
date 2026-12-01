@@ -8,8 +8,8 @@
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
     "destinationTelegramCommandModules": 90,
-    "sourceCommandsPorted": 87,
-    "commandsPending": 88,
+    "sourceCommandsPorted": 88,
+    "commandsPending": 87,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -176,7 +176,7 @@
     {
       "source": "scripts/cmds/baba.js",
       "destination": "scripts/cmds/baba.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/backupdata.js",

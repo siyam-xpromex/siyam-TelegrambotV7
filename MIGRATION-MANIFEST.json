@@ -7,9 +7,9 @@
   "summary": {
     "sourceCommandEntries": 211,
     "sourceJavaScriptCommands": 197,
-    "destinationTelegramCommandModules": 62,
-    "sourceCommandsPorted": 59,
-    "commandsPending": 116,
+    "destinationTelegramCommandModules": 65,
+    "sourceCommandsPorted": 62,
+    "commandsPending": 113,
     "commandsNotPortedForPlatformOrSafety": 21,
     "examplesNotLoaded": 1,
     "assetsNotCopied": 14,
@@ -541,7 +541,7 @@
     {
       "source": "scripts/cmds/ignoreonlyad.js",
       "destination": "scripts/cmds/ignoreonlyad.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/ignoreonlyadbox.js",
@@ -846,7 +846,7 @@
     {
       "source": "scripts/cmds/setalias.js",
       "destination": "scripts/cmds/setalias.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/setavt.js",
@@ -891,7 +891,7 @@
     {
       "source": "scripts/cmds/shortcut.js",
       "destination": "scripts/cmds/shortcut.js",
-      "status": "pending-telegram-port"
+      "status": "telegram-port-present"
     },
     {
       "source": "scripts/cmds/sing.js",

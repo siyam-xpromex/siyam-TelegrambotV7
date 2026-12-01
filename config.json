@@ -1,0 +1,11 @@
+{
+  "telegramToken": "টেলিগ্রাম-বট-টোকেন-এখানে-বসাও",
+  "botName": "SIYAM Telegram Bot",
+  "prefix": "/",
+  "ownerId": "এখানে-নিজের-টেলিগ্রাম-আইডি",
+  "adminIds": [],
+  "whitelist": { "enabled": false, "userIds": [] },
+  "adminOnly": { "enabled": false, "ignoreCommands": ["start", "help"] },
+  "contactUsername": "এখানে-যোগাযোগ-ইউজারনেম",
+  "settings": { "polling": true }
+}
